@@ -1,15 +1,23 @@
 package net.vulpixass.aerocali;
 
 import com.mojang.logging.LogUtils;
+import dev.ryanhcode.sable.command.SableAssembleCommands;
+import dev.ryanhcode.sable.companion.math.Pose3d;
 import dev.simulated_team.simulated.content.blocks.nav_table.navigation_target.NavigationTarget;
 import dev.simulated_team.simulated.index.SimDataComponents;
 import dev.simulated_team.simulated.index.SimRegistries;
 import net.minecraft.core.Direction;
+import net.minecraft.core.cauldron.CauldronInteraction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -94,6 +102,7 @@ public class AeronauticsCalibrated {
             NAV_TARGET_DATA = new NavDataStorage<>(NAV_TARGET.get(), () -> new NavTargetData(0, 0, 0, "minecraft:overworld"),
                     Function.identity());
         });
+        registerCauldronInteractions();
     }
 
     // Add all the items to creative tabs
@@ -118,6 +127,25 @@ public class AeronauticsCalibrated {
             event.accept(AerocaliBlocks.MECHANICAL_ANVIL_ITEM);
             event.accept(AerocaliBlocks.CABLE_ITEM);
         }
+    }
+
+    public static void registerCauldronInteractions() {
+        CauldronInteraction.WATER.map().put(AerocaliItems.NOZZLE_COVER.get(),
+                (state, level, pos, player, hand, stack) -> {
+
+            if (!stack.has(DataComponents.DYED_COLOR)) {
+                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            }
+
+            if (!level.isClientSide) {
+                stack.remove(DataComponents.DYED_COLOR);
+                level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 1.0F, 1.0F);
+
+                if (!player.isCreative()) LayeredCauldronBlock.lowerFillLevel(state, level, pos);
+            }
+
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        });
     }
 
     @SubscribeEvent

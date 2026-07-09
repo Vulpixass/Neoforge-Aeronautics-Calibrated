@@ -31,4 +31,7 @@ public class AerocaliItems {
 
     public static final DeferredItem<Item> SURVIVAL_PHYSICS_STAFF = ITEMS.register("survival_physics_staff",
             () -> new SurvivalPhysicsStaffItem(new Item.Properties().stacksTo(1).durability(512).rarity(Rarity.UNCOMMON)));
+
+    public static final DeferredItem<Item> NOZZLE_COVER = ITEMS.register("nozzle_cover", () -> new NozzleCoverItem(
+            new Item.Properties().stacksTo(1)));
 }

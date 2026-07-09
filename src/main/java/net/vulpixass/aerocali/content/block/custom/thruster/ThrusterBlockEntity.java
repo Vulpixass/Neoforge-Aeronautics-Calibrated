@@ -3,28 +3,29 @@ package net.vulpixass.aerocali.content.block.custom.thruster;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import dev.eriksonn.aeronautics.content.blocks.propeller.small.BasePropellerBlock;
 import dev.eriksonn.aeronautics.content.blocks.propeller.small.BasePropellerBlockEntity;
+import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.block.propeller.BlockEntityPropeller;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.energy.EnergyStorage;
@@ -32,33 +33,50 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
-import net.vulpixass.aerocali.content.particle.AerocaliParticles;
-import net.vulpixass.aerocali.content.tags.AerocaliTags;
-import net.vulpixass.aerocali.util.config.AerocaliAllConfigs;
 import net.vulpixass.aerocali.content.AerocaliBlockEntities;
+import net.vulpixass.aerocali.content.item.AerocaliItems;
+import net.vulpixass.aerocali.content.particle.AerocaliParticles;
+import net.vulpixass.aerocali.content.particle.options.ThrusterParticleOptions;
 import net.vulpixass.aerocali.content.sound.AerocaliSounds;
+import net.vulpixass.aerocali.content.tags.AerocaliTags;
 import net.vulpixass.aerocali.util.JOMLConversion;
+import net.vulpixass.aerocali.util.config.AerocaliAllConfigs;
+import org.joml.Vector3f;
 
 import java.util.List;
 
 public class ThrusterBlockEntity extends BasePropellerBlockEntity implements BlockEntityPropeller {
-
     private final FluidTank fuelTank = new FluidTank(1000, fluid -> fluid.is(AerocaliTags.Fluids.THRUSTER_FUEL));
-
     private final ThrusterEnergy energy = new ThrusterEnergy(5000, 5000, 5000);
+    private ItemStack nozzleCoverItem = ItemStack.EMPTY;
 
     private int soundCooldown = 0;
+    private float power = 0;
     private boolean active = false;
     public float thrust = 0;
     private float airflow = 0;
     private int startupTicks = 0;
     private int stallTicks = 0;
+    private int smeltTicks = 0;
     public boolean ion = getBlockState().getValue(ThrusterBlock.ION_MODE);
 
     public IEnergyStorage getEnergyStorage() {return energy;}
 
     public ThrusterBlockEntity(BlockPos pos, BlockState state) {
         super(AerocaliBlockEntities.THRUSTER.get(), pos, state);
+    }
+
+    public void installNozzleCover(ItemStack stack) {
+        this.nozzleCoverItem = stack.copy();
+        this.setChanged();
+
+        if (this.level != null) {
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
+        }
+    }
+
+    public ItemStack getNozzleCoverItem() {
+        return this.nozzleCoverItem;
     }
 
     @Override
@@ -138,8 +156,6 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
 
         boolean canRun = rs > 0 && (!underwater || ion) && (ion ? hasEnergy : hasFuel);
 
-        float power;
-
         // Stall handling
         if (stallTicks > 0) {
             stallTicks--;
@@ -177,6 +193,55 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
         }
 
         // Thrust logic
+        power = applyThrust(canRun, FEperTick, mBperTick, rs);
+
+        // Propeller rotation (pretending to)
+        rotationSpeed = thrust > 0 ? power + 20 : 0;
+
+        if (!level.isClientSide) {
+            setChanged();
+            sendData();
+        }
+
+        // Damage + fire
+        thrusterEffects();
+
+        // Smelts Items placed under/infront the Thruster
+        smeltItems();
+
+        // Thruster Sound
+        thrusterSoundLoop();
+    }
+
+    // Smelts Items (duh) that are infront/below/above the Thruster
+    public void smeltItems() {
+        BlockPos startPos = getBlockPos().relative(getBlockDirection());
+        BlockPos endPos = getBlockPos().relative(getBlockDirection(), 2);
+
+        AABB detectionArea = new AABB(startPos).minmax(new AABB(endPos));
+
+        List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, detectionArea);
+        boolean hasSmeltable = false;
+        for (ItemEntity itemEntity : items) {
+            if (itemEntity.getItem().is(AerocaliItems.THERMAL_MECHANISM) && thrust > 433f) {
+                hasSmeltable = true;
+                if (smeltTicks % 10 == 0) {
+                    level.addParticle(ParticleTypes.LAVA, itemEntity.getBlockX(), itemEntity.getBlockY(), itemEntity.getBlockZ(), 0, 0, 0);
+                }
+                if (smeltTicks >= 200) {
+                    smeltTicks = 0;
+                    level.playSound(null, itemEntity.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS);
+                    int oldCount = itemEntity.getItem().getCount();
+                    itemEntity.setItem(AerocaliItems.IONIZED_THERMAL_MECHANISM.toStack());
+                    itemEntity.getItem().setCount(oldCount);
+                } else smeltTicks++;
+                break;
+            }
+        }
+        if (!hasSmeltable) smeltTicks = 0;
+    }
+
+    public float applyThrust(boolean canRun, int FEperTick, int mBperTick, int rs) {
         if (canRun) {
             // Consume resource
             if (ion) energy.extractEnergy(FEperTick, false);
@@ -197,18 +262,12 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
             airflow = 0;
             rotationSpeed = 0;
             active = false;
-            return;
+            return 0;
         }
+        return power;
+    }
 
-        // Propeller rotation (pretending to)
-        rotationSpeed = thrust > 0 ? power + 20 : 0;
-
-        if (!level.isClientSide) {
-            setChanged();
-            sendData();
-        }
-
-        // Damage + fire
+    public void thrusterEffects() {
         if (!level.isClientSide && thrust > 0) {
             Direction out = getBlockDirection();
             Vec3 dir = new Vec3(out.getStepX(), out.getStepY(), out.getStepZ()).normalize();
@@ -236,8 +295,9 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
                 }
             }
         }
+    }
 
-        // Thruster sound loop
+    public void thrusterSoundLoop() {
         if (thrust > 0) {
             if (startupTicks > 0) {
                 startupTicks--;
@@ -257,38 +317,45 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
         }
     }
 
-
     // Spawn the Particles of the Thruster
     public void spawnFlameParticles() {
         if (level == null || !level.isClientSide) return;
+        if (thrust <= 0) return;
 
-        Direction out = getBlockDirection();
-        ParticleOptions particleType = ion ? AerocaliParticles.ION_THRUST_PARTICLES.get() : AerocaliParticles.THRUST_PARTICLES.get();
-        Vec3 base = Vec3.atCenterOf(worldPosition).add(new Vec3(out.getStepX(), out.getStepY(), out.getStepZ()).scale(1.0));
+        Vec3 localDir = new Vec3(getBlockDirection().getStepX(), getBlockDirection().getStepY(), getBlockDirection().getStepZ()).normalize();
+        Vec3 localNozzle = Vec3.atCenterOf(worldPosition).add(localDir.scale(1.0));
 
-        int count = (int) Mth.clamp(thrust * 1.2f, 2, 60);
-        Vec3 forward = new Vec3(out.getStepX(), out.getStepY(), out.getStepZ()).normalize().scale(0.15 + thrust * 0.015);
+        Vec3 worldNozzle = Sable.HELPER.projectOutOfSubLevel(level, localNozzle);
+        Vec3 worldAhead  = Sable.HELPER.projectOutOfSubLevel(level, localNozzle.add(localDir));
 
-        Vec3 dir = forward.normalize();
-        Vec3 up = new Vec3(0, 1, 0);
+        Vec3 worldDir = worldAhead.subtract(worldNozzle);
+        if (worldDir.lengthSqr() < 1e-6) worldDir = localDir;
+        worldDir = worldDir.normalize();
 
-        if (Math.abs(dir.dot(up)) > 0.9) {up = new Vec3(1, 0, 0);}
+        float red = 1.0F;
+        float green = 1.0F;
+        float blue = 1.0F;
 
-        Vec3 side = dir.cross(up).normalize();
-        Vec3 vertical = dir.cross(side).normalize();
+        if (!this.nozzleCoverItem.isEmpty() && this.nozzleCoverItem.has(DataComponents.DYED_COLOR)) {
+            DyedItemColor dyedColor = this.nozzleCoverItem.get(DataComponents.DYED_COLOR);
+            if (dyedColor != null) {
+                int rgbInt = dyedColor.rgb();
+                red = (float) (rgbInt >> 16 & 255) / 255.0F;
+                green = (float) (rgbInt >> 8 & 255) / 255.0F;
+                blue = (float) (rgbInt & 255) / 255.0F;
+            }
+        }
 
-        for (int i = 0; i < count; i++) {
-            double offsetAmount = 0.08;
-            Vec3 offset = side.scale(offsetAmount);
+        ParticleOptions particleType = new ThrusterParticleOptions(new Vector3f(red, green, blue));
+        Vec3 velocity = worldDir.scale(0.1 + thrust * 0.02);
 
-            double waveSpeed = 0.15;
-            double waveSize = 0.03;
-            double t = (level.getGameTime() + i * 0.2) * waveSpeed;
+        for (int i = 0; i < 20; i++) {
+            double spread = 0.1;
+            double ox = (level.random.nextDouble() - 0.5) * spread;
+            double oy = (level.random.nextDouble() - 0.5) * spread;
+            double oz = (level.random.nextDouble() - 0.5) * spread;
 
-            Vec3 wave = side.scale(Math.sin(t) * waveSize).add(vertical.scale(Math.cos(t) * waveSize));
-            Vec3 spawnPos = base.add(offset).add(wave);
-
-            level.addParticle(particleType, spawnPos.x, spawnPos.y, spawnPos.z, forward.x, forward.y, forward.z);
+            level.addParticle(particleType, worldNozzle.x + ox, worldNozzle.y + oy, worldNozzle.z + oz, velocity.x, velocity.y, velocity.z);
         }
     }
 
@@ -332,6 +399,9 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
         tag.putFloat("Airflow", airflow);
         tag.putInt("Energy", energy.getEnergyStored());
         if (!fuelTank.getFluid().isEmpty()) tag.put("Fuel", fuelTank.getFluid().save(registries));
+        if (!this.nozzleCoverItem.isEmpty()) {
+            tag.put("NozzleCover", this.nozzleCoverItem.save(registries));
+        }
     }
 
     // Lets the Thruster Read the saved info
@@ -342,7 +412,11 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
         if (tag.contains("Airflow")) airflow = tag.getFloat("Airflow");
         if (tag.contains("Energy")) energy.setEnergy(tag.getInt("Energy"));
         if (tag.contains("Fuel")) FluidStack.parse(registries, tag.getCompound("Fuel")).ifPresent(fuelTank::setFluid);
+
+        if (tag.contains("NozzleCover")) this.nozzleCoverItem = ItemStack.parse(registries, tag.getCompound("NozzleCover")).orElse(ItemStack.EMPTY);
+        else this.nozzleCoverItem = ItemStack.EMPTY;
     }
+
 
     private int getRedstonePower() {
         return level != null ? level.getBestNeighborSignal(worldPosition) : 0;
@@ -376,5 +450,20 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
                     .append(Component.literal(fuelTank.getFluidAmount() + " / " + fuelTank.getCapacity() + "mb").withStyle(ChatFormatting.AQUA)));
         }
         return true;
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        this.saveAdditional(tag, registries);
+        return tag;
+    }
+    @Override
+    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        this.loadAdditional(tag, registries);
     }
 }

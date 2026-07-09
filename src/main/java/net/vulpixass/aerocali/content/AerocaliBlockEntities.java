@@ -52,4 +52,5 @@ public class AerocaliBlockEntities {
                             AerocaliBlocks.SUPER_HEAVY_MECHANICAL_ANVIL.get()
                     ).build(null)
             );
+
 }

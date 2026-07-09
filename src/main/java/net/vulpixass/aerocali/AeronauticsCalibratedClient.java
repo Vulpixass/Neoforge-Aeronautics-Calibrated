@@ -3,7 +3,9 @@ package net.vulpixass.aerocali;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -11,11 +13,14 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.vulpixass.aerocali.client.AerocaliItemProperties;
 import net.vulpixass.aerocali.content.AerocaliBlockEntities;
+import net.vulpixass.aerocali.content.block.AerocaliBlocks;
+import net.vulpixass.aerocali.content.block.custom.thruster.ThrusterBlockEntity;
 import net.vulpixass.aerocali.content.block.render.generator.GeneratorRenderer;
 import net.vulpixass.aerocali.content.block.render.mechanical_anvil.MechanicalAnvilRenderer;
 import net.vulpixass.aerocali.content.block.render.nav_tracker.NavigationTrackerRenderer;
@@ -55,7 +60,7 @@ public class AeronauticsCalibratedClient {
     }
     @SubscribeEvent
     public static void registerParticleFactories(RegisterParticleProvidersEvent event) {
-        // Register (unused) custom Thruster Particles
+        // Register custom Thruster Particles
         event.registerSpriteSet(AerocaliParticles.THRUST_PARTICLES.get(), ThrustParticles.Provider::new);
         event.registerSpriteSet(AerocaliParticles.ION_THRUST_PARTICLES.get(), ThrustParticles.Provider::new);
     }
@@ -68,4 +73,30 @@ public class AeronauticsCalibratedClient {
         event.registerBlockEntityRenderer(AerocaliBlockEntities.TRACKER.get(), NavigationTrackerRenderer::new);
         event.registerBlockEntityRenderer(AerocaliBlockEntities.MECHANICAL_ANVIL.get(), MechanicalAnvilRenderer::new);
     }
+
+    @SubscribeEvent
+    public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, tintIndex) -> {
+            // If it's layer 0 (base), or a system check (-1), return full opacity white
+            if (tintIndex <= 0) {
+                return 0xFFFFFFFF; // 0xFF alpha + 0xFFFFFF white
+            }
+
+            // Apply dye logic to layer 1
+            if (tintIndex == 1) {
+                if (stack.has(net.minecraft.core.component.DataComponents.DYED_COLOR)) {
+                    var dyedColor = stack.get(net.minecraft.core.component.DataComponents.DYED_COLOR);
+                    if (dyedColor != null) {
+                        // Inject 0xFF into the alpha bits to prevent transparency bugs
+                        return 0xFF000000 | dyedColor.rgb();
+                    }
+                }
+                // Fallback color for layer 1 if not dyed (Full opacity white)
+                return 0xFFFFFFFF;
+            }
+
+            return 0xFFFFFFFF;
+        }, AerocaliItems.NOZZLE_COVER.get());
+    }
+
 }

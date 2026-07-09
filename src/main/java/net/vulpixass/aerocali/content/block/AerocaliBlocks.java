@@ -8,13 +8,12 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.vulpixass.aerocali.content.block.custom.cable.CableBlock;
-import net.vulpixass.aerocali.content.block.custom.cable.CableBlockEntity;
 import net.vulpixass.aerocali.content.block.custom.generator.creative.CreativeGeneratorBlock;
 import net.vulpixass.aerocali.content.block.custom.generator.industrial.IndustrialGeneratorBlock;
 import net.vulpixass.aerocali.content.block.custom.generator.regular.GeneratorBlock;
 import net.vulpixass.aerocali.content.block.custom.mechanical_anvil.MechanicalAnvilBlock;
-import net.vulpixass.aerocali.content.block.custom.thruster.ThrusterBlock;
 import net.vulpixass.aerocali.content.block.custom.nav_tracker.NavigationTrackerBlock;
+import net.vulpixass.aerocali.content.block.custom.thruster.ThrusterBlock;
 
 import static net.vulpixass.aerocali.content.item.AerocaliItems.ITEMS;
 
@@ -73,4 +72,5 @@ public class AerocaliBlocks {
                     () -> new CableBlock(Block.Properties.of().strength(2f)));
     public static final DeferredItem<BlockItem> CABLE_ITEM = ITEMS.register("cable",
             () -> new BlockItem(AerocaliBlocks.CABLE.get(), new Item.Properties()));
+
 }

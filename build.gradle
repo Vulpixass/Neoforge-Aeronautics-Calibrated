@@ -38,6 +38,17 @@ repositories {
 
     //Registrate
     maven { url = "https://mvn.devos.one/snapshots" }
+
+    repositories {
+        exclusiveContent {
+            forRepository {
+                maven { url = "https://maven.ryanhcode.dev/releases" }
+            }
+            filter {
+                includeGroup("dev.ryanhcode.sable-companion")
+            }
+        }
+    }
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -105,6 +116,11 @@ dependencies {
     implementation "maven.modrinth:veil:S2FKHf1q"
 
     // JOML (required for Aeronautics + Sable)
+    jarJar(api("dev.ryanhcode.sable-companion:sable-companion-common-${minecraft_version}:[${sable_companion_version},)")) {
+        version {
+            prefer(sable_companion_version)
+        }
+    }
     implementation "org.joml:joml:1.10.5"
 }
 
