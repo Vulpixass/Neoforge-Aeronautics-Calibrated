@@ -13,16 +13,23 @@ import org.joml.Vector3f;
 
 public class ThrusterParticleOptions implements ParticleOptions {
     private final Vector3f color;
+    private final ParticleType<?> type;
 
     public ThrusterParticleOptions(Vector3f color) {
         this.color = color;
+        this.type = getType();
+    }
+
+    public ThrusterParticleOptions(Vector3f color, ParticleType<?> type) {
+        this.color = color;
+        this.type = type;
     }
 
     public Vector3f getColor() {return this.color;}
 
     @Override
     public ParticleType<?> getType() {
-        return AerocaliParticles.THRUST_PARTICLES.get();
+        return type;
     }
 
     public static MapCodec<ThrusterParticleOptions> codec(ParticleType<ThrusterParticleOptions> type) {

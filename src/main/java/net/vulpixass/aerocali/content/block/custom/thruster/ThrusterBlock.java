@@ -1,15 +1,23 @@
 package net.vulpixass.aerocali.content.block.custom.thruster;
 
+import com.simibubi.create.AllItems;
+import com.simibubi.create.AllSoundEvents;
+import com.simibubi.create.content.equipment.wrench.WrenchItem;
 import dev.eriksonn.aeronautics.content.blocks.propeller.small.BasePropellerBlock;
 import dev.eriksonn.aeronautics.content.blocks.propeller.small.BasePropellerBlockEntity;
 import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -48,6 +56,7 @@ public class ThrusterBlock extends BasePropellerBlock {
 
     public static final BooleanProperty ION_MODE = BooleanProperty.create("ion_mode");
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
+    public static final BooleanProperty PLAY_SOUND = BooleanProperty.create("play_sound");
 
     // Defines and sets custom Values to the Blocks Properties
     public ThrusterBlock(BlockBehaviour.Properties props) {
@@ -56,7 +65,8 @@ public class ThrusterBlock extends BasePropellerBlock {
                 .setValue(FACING, Direction.NORTH)
                 .setValue(REVERSED, false)
                 .setValue(ION_MODE, false)
-                .setValue(POWERED, false));
+                .setValue(POWERED, false)
+                .setValue(PLAY_SOUND, true));
     }
 
     @Override
@@ -68,7 +78,8 @@ public class ThrusterBlock extends BasePropellerBlock {
         Direction facing = ctx.getClickedFace();
 
         if (ctx.getPlayer() != null && ctx.getPlayer().isShiftKeyDown()) facing = facing.getOpposite();
-        return this.defaultBlockState().setValue(FACING, facing).setValue(ION_MODE, false).setValue(POWERED, false);
+        return this.defaultBlockState().setValue(FACING, facing).setValue(ION_MODE, false).setValue(POWERED, false)
+                .setValue(PLAY_SOUND, true);
     }
 
     @Override
@@ -95,7 +106,16 @@ public class ThrusterBlock extends BasePropellerBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, REVERSED, ION_MODE, POWERED);
+        builder.add(FACING, REVERSED, ION_MODE, POWERED, PLAY_SOUND);
+    }
+
+    @Override
+    protected void attack(BlockState state, Level level, BlockPos pos, Player player) {
+        if (level.isClientSide) return;
+        if (player.getMainHandItem().is(AllItems.WRENCH) && player.isShiftKeyDown()) {
+            level.setBlock(pos, state.setValue(PLAY_SOUND, !state.getValue(PLAY_SOUND)), 3);
+            AllSoundEvents.WRENCH_ROTATE.playFrom(player);
+        }
     }
 
     @Override
@@ -128,24 +148,24 @@ public class ThrusterBlock extends BasePropellerBlock {
                 }
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
-        }
 
-        // Enables Ion Mode
-        if (stack.getItem() instanceof IonUpgradeItem && !state.getValue(ION_MODE)) {
-            if (!level.isClientSide) {
-                level.setBlock(pos, state.setValue(ION_MODE, true), 3);
-                if (!player.isCreative()) stack.shrink(1);
+            // Enables Ion Mode
+            if (stack.getItem() instanceof IonUpgradeItem && !state.getValue(ION_MODE)) {
+                if (!level.isClientSide) {
+                    level.setBlock(pos, state.setValue(ION_MODE, true), 3);
+                    if (!player.isCreative()) stack.shrink(1);
+                }
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
-        }
 
-        // Disables Ion Mode
-        if (player.isShiftKeyDown() && stack.isEmpty() && state.getValue(ION_MODE)) {
-            if (!level.isClientSide) {
-                level.setBlock(pos, state.setValue(ION_MODE, false), 3);
-                player.addItem(new ItemStack(AerocaliItems.IONIZED_THERMAL_MECHANISM.get()));
+            // Disables Ion Mode
+            if (player.isShiftKeyDown() && stack.isEmpty() && state.getValue(ION_MODE)) {
+                if (!level.isClientSide) {
+                    level.setBlock(pos, state.setValue(ION_MODE, false), 3);
+                    player.addItem(new ItemStack(AerocaliItems.IONIZED_THERMAL_MECHANISM.get()));
+                }
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }

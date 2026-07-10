@@ -1,7 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "aerocali:item/nozzle_cover/nozzle_cover_base",
-    "layer1": "aerocali:item/nozzle_cover/nozzle_cover_grid"
+    "layer0": "aerocali:item/nozzle_cover"
   }
 }

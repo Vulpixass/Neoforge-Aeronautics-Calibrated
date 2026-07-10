@@ -11,6 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -182,11 +183,11 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
                 level.setBlock(worldPosition, state.setValue(ThrusterBlock.POWERED, powered), 3);
             }
 
-            if (powered && canRun && !active) {
+            if (powered && canRun && !active && getBlockState().getValue(ThrusterBlock.PLAY_SOUND)) {
                 level.playSound(null, worldPosition, AerocaliSounds.THRUSTER_START.get(),
                         SoundSource.BLOCKS, 0.25f, 0.5f);
                 startupTicks = 2;
-            } else if ((!powered || !canRun) && active) {
+            } else if ((!powered || !canRun) && active && getBlockState().getValue(ThrusterBlock.PLAY_SOUND)) {
                 level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH,
                         SoundSource.BLOCKS, 0.25f, 1f);
             }
@@ -210,7 +211,7 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
         smeltItems();
 
         // Thruster Sound
-        thrusterSoundLoop();
+        if (getBlockState().getValue(ThrusterBlock.PLAY_SOUND)) thrusterSoundLoop();
     }
 
     // Smelts Items (duh) that are infront/below/above the Thruster
@@ -346,17 +347,26 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
             }
         }
 
-        ParticleOptions particleType = new ThrusterParticleOptions(new Vector3f(red, green, blue));
+        ParticleType<?> type = ion ? AerocaliParticles.ION_THRUST_PARTICLES.get() : AerocaliParticles.THRUST_PARTICLES.get();
+        ParticleOptions particle = new ThrusterParticleOptions(new Vector3f(red, green, blue), type);
+
         Vec3 velocity = worldDir.scale(0.1 + thrust * 0.02);
 
-        for (int i = 0; i < 20; i++) {
-            double spread = 0.1;
-            double ox = (level.random.nextDouble() - 0.5) * spread;
-            double oy = (level.random.nextDouble() - 0.5) * spread;
-            double oz = (level.random.nextDouble() - 0.5) * spread;
+        double spread = 0.1;
+        double ox = (level.random.nextDouble() - 0.5) * spread;
+        double oy = (level.random.nextDouble() - 0.5) * spread;
+        double oz = (level.random.nextDouble() - 0.5) * spread;
+        level.addParticle(particle, worldNozzle.x + ox, worldNozzle.y + oy, worldNozzle.z + oz, velocity.x, velocity.y, velocity.z);
 
-            level.addParticle(particleType, worldNozzle.x + ox, worldNozzle.y + oy, worldNozzle.z + oz, velocity.x, velocity.y, velocity.z);
-        }
+        ox = (level.random.nextDouble() - 0.5) * spread;
+        oy = (level.random.nextDouble() - 0.5) * spread;
+        oz = (level.random.nextDouble() - 0.5) * spread;
+        level.addParticle(particle, worldNozzle.x + ox, worldNozzle.y + oy, worldNozzle.z + oz, velocity.x, velocity.y, velocity.z);
+
+        ox = (level.random.nextDouble() - 0.5) * spread;
+        oy = (level.random.nextDouble() - 0.5) * spread;
+        oz = (level.random.nextDouble() - 0.5) * spread;
+        level.addParticle(particle, worldNozzle.x + ox, worldNozzle.y + oy, worldNozzle.z + oz, velocity.x, velocity.y, velocity.z);
     }
 
     @Override
