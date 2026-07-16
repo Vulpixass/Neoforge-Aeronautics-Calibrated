@@ -21,6 +21,16 @@
 
   "simulated.simulated_section.aerocali": "Calibrated",
 
+
+  "aerocali.tracker.mode": "Tracker Mode",
+
+  "tracker.mode.standard": "Track Compass",
+  "tracker.mode.nearest_sublevel": "Nearest Sub-Level",
+  "tracker.mode.specific_id": "Nearest Sub-Level with specific Name",
+  "tracker.mode.nearest_excluding_id": "Nearest Sub-Level without specific Name",
+  "tracker.mode.specific_player": "Track specific Player",
+
+
   "aerocali.ponder.tag.aerocali": "Aeronautics: Calibrated",
   "aerocali.ponder.tag.aerocali.description": "All Ponders currently available and done in Aeronautics: Calibrated.",
 
@@ -78,6 +88,10 @@
   "aerocali.ponder.tracker_functionality.text_3": "And a Navigation Table below to function.",
   "aerocali.ponder.tracker_functionality.text_4": "When a Navigation Compass is inputted, the Tracker will output a redstone signal depending on how far away it is from the target.",
   "aerocali.ponder.tracker_functionality.text_5": "The Tracker will also pass the compass immediately to the Navigation Table below.",
+  "aerocali.ponder.tracker_functionality.text_6": "The Tracker also has 3 Other Modes with this being the standard one.",
+  "aerocali.ponder.tracker_functionality.text_7": "Some Modes require a Name Tag to be given to the Tracker to work correctly.",
+  "aerocali.ponder.tracker_functionality.text_8": "These Modes are \"Track Nearest Sub-Level with Name\" and \"Track Nearest Sub-Level without Name\"",
+  "aerocali.ponder.tracker_functionality.text_9": "The Name Tag here serves as a way of identification for the name of a Sub-Level (taken from a Name Plate on a Ship).",
 
   "aerocali.ponder.anvil_functionality.text_1": "This is the Mechanical Anvil.",
   "aerocali.ponder.anvil_functionality.text_2": "Depending on the RPM inputted...",

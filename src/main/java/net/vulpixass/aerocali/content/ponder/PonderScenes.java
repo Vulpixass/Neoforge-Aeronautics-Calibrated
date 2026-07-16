@@ -315,6 +315,18 @@ public class PonderScenes {
                 .pointAt(util.vector().blockSurface(util.grid().at(3, 1, 3), Direction.UP)).placeNearTarget();
         scene.idle(40);
 
+        scene.overlay().showText(40).text("The Tracker also has 3 Other Modes with this being the standard one.")
+                .attachKeyFrame().pointAt(util.vector().blockSurface(util.grid().at(3, 1, 3), Direction.UP)).placeNearTarget();
+        scene.idle(45);
+        scene.overlay().showText(40).text("Some Modes require a Name Tag to be given to the Tracker to work correctly.")
+                .pointAt(util.vector().blockSurface(util.grid().at(3, 1, 3), Direction.UP)).placeNearTarget();
+        scene.idle(45);
+        scene.overlay().showText(60).text("These Modes are \"Track Nearest Sub-Level with Name\" and \"Track Nearest Sub-Level without Name\"")
+                .pointAt(util.vector().blockSurface(util.grid().at(3, 1, 3), Direction.UP)).placeNearTarget();
+        scene.idle(65);
+        scene.overlay().showText(70).text("The Name Tag here serves as a way of identification for the name of a Sub-Level (taken from a Name Plate on a Ship).")
+                .pointAt(util.vector().blockSurface(util.grid().at(3, 1, 3), Direction.UP)).placeNearTarget();
+        scene.idle(75);
     }
 
     // Generator Functionality Scene

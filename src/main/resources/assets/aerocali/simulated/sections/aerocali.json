@@ -3,8 +3,8 @@
   "title": {
     "text": { "translate": "simulated.simulated_section.aerocali" },
     "background": "#aa3b2b1a",
-    "color": "#b87333",
-    "secondary_color": "#8A5229"
+    "color": "#ffffff",
+    "secondary_color": "#cea393"
   },
   "sprite": "aerocali:aerocali_banner",
   "only_animate_on_hover": true

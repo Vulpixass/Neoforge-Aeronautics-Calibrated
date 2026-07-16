@@ -48,7 +48,8 @@ public class AerocaliBlocks {
 
     public static final DeferredHolder<Block, NavigationTrackerBlock> TRACKER =
             BLOCKS.register("tracker",
-                    () -> new NavigationTrackerBlock(Block.Properties.of().strength(2f).requiresCorrectToolForDrops()));
+                    () -> new NavigationTrackerBlock(Block.Properties.of().strength(2f).requiresCorrectToolForDrops()
+                            .isRedstoneConductor((s, w, p) -> false)));
     public static final DeferredItem<BlockItem> TRACKER_ITEM = ITEMS.register("tracker",
             () -> new BlockItem(AerocaliBlocks.TRACKER.get(), new Item.Properties()));
 

@@ -31,14 +31,15 @@ public class AerocaliTabs {
         registerTabItem("generator", () -> AerocaliBlocks.GENERATOR.get().asItem());
         registerTabItem("industrial_generator", () -> AerocaliBlocks.INDUSTRIAL_GENERATOR.get().asItem());
         registerTabItem("creative_generator", () -> AerocaliBlocks.CREATIVE_GENERATOR.get().asItem());
-        registerTabItem("mechanical_anvil", () -> AerocaliBlocks.MECHANICAL_ANVIL_ITEM.get().asItem());
+        registerTabItem(AerocaliBlocks.MECHANICAL_ANVIL_ITEM.getId().getPath(), () -> AerocaliBlocks.MECHANICAL_ANVIL_ITEM.get().asItem());
         registerTabItem("tracker", () -> AerocaliBlocks.TRACKER.get().asItem());
 
-        registerTabItem("navigation_element", AerocaliItems.NAVIGATION_ELEMENT::get);
-        registerTabItem("thermal_mechanism", AerocaliItems.THERMAL_MECHANISM::get);
-        registerTabItem("ionized_thermal_mechanism", AerocaliItems.IONIZED_THERMAL_MECHANISM::get);
-        registerTabItem("nozzle_cover", AerocaliItems.NOZZLE_COVER::get);
-        registerTabItem("traverse_board", AerocaliItems.TRAVERSE_BOARD::get);
+        registerTabItem("navigation_element", AerocaliItems.NAVIGATION_ELEMENT);
+        registerTabItem("thermal_mechanism", AerocaliItems.THERMAL_MECHANISM);
+        registerTabItem("ionized_thermal_mechanism", AerocaliItems.IONIZED_THERMAL_MECHANISM);
+        registerTabItem("nozzle_cover", AerocaliItems.NOZZLE_COVER);
+        registerTabItem("traverse_board", AerocaliItems.TRAVERSE_BOARD);
+        registerTabItem("survival_physics_staff", AerocaliItems.SURVIVAL_PHYSICS_STAFF);
 
         initialized = true;
     }

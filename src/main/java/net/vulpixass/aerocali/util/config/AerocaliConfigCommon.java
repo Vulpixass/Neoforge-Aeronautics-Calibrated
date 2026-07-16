@@ -9,7 +9,7 @@ public class AerocaliConfigCommon extends ConfigBase {
     public final ConfigInt transferRate;
 
     public AerocaliConfigCommon() {
-        trackerRange = i(20, 1, 500, "Tracker Range",
+        trackerRange = i(20, 1, 50000, "Tracker Range",
                 "Maximum distance (in blocks) the Navigation Tracker can detect its target.");
         maxThrust = i(500, 500, 10000, "Maximum Thrust", "Maximum Thrust a Thruster can achieve");
         maxStored = i(100, 1, 10000, "Maximum FE stored", "Maximum amount of FE a cable can store");

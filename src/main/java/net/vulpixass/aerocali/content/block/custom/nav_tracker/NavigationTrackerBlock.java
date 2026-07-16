@@ -3,6 +3,7 @@ package net.vulpixass.aerocali.content.block.custom.nav_tracker;
 import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
 import com.simibubi.create.content.kinetics.simpleRelays.ShaftBlock;
 import com.simibubi.create.foundation.block.IBE;
+import dev.ryanhcode.sable.Sable;
 import dev.simulated_team.simulated.content.blocks.nav_table.NavTableBlockEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -15,6 +16,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.NameTagItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -33,6 +35,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.vulpixass.aerocali.content.AerocaliBlockEntities;
 import net.vulpixass.aerocali.content.item.custom.NavigationElementItem;
+import net.vulpixass.aerocali.util.TrackerMode;
 
 import java.util.List;
 
@@ -101,6 +104,16 @@ public class NavigationTrackerBlock extends DirectionalKineticBlock implements I
                 tracker.getInventory().insertItem(0, player.getItemInHand(InteractionHand.MAIN_HAND).split(1), false);
                 return ItemInteractionResult.SUCCESS;
             }
+
+            // If hand has a Name Tag -> set the targetID to the Name Tag name
+            if (stack.getItem() instanceof NameTagItem) {
+                tracker.setTargetId(stack.getHoverName().getString());
+                tracker.setChanged();
+                tracker.sendData();
+                if (!player.isCreative()) stack.shrink(1);
+                return ItemInteractionResult.SUCCESS;
+            }
+
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
@@ -133,7 +146,24 @@ public class NavigationTrackerBlock extends DirectionalKineticBlock implements I
     }
 
     @Override
+    public int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return getSignal(state, level, pos, direction);
+    }
+
+    @Override
     public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        BlockEntity be = level.getBlockEntity(pos);
+        if (be instanceof NavigationTrackerBlockEntity tracker) {
+            if (tracker.modeSelector.get() == TrackerMode.STANDARD) {
+                return tracker.getRedstoneLevel();
+            }
+            return tracker.getSideSignal(direction);
+        }
+        return 0;
+    }
+
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof NavigationTrackerBlockEntity tracker) {
             return tracker.getRedstoneLevel();
