@@ -82,7 +82,7 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
 
     @Override
     public void onActiveTick() {
-        spawnFlameParticles();
+        if (getBlockState().getValue(ThrusterBlock.COSMETIC)) spawnFlameParticles();
     }
 
     @Override
@@ -182,11 +182,11 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
                 level.setBlock(worldPosition, state.setValue(ThrusterBlock.POWERED, powered), 3);
             }
 
-            if (powered && canRun && !active && getBlockState().getValue(ThrusterBlock.PLAY_SOUND)) {
+            if (powered && canRun && !active && getBlockState().getValue(ThrusterBlock.COSMETIC)) {
                 level.playSound(null, worldPosition, AerocaliSounds.THRUSTER_START.get(),
                         SoundSource.BLOCKS, 0.25f, 0.5f);
                 startupTicks = 2;
-            } else if ((!powered || !canRun) && active && getBlockState().getValue(ThrusterBlock.PLAY_SOUND)) {
+            } else if ((!powered || !canRun) && active && getBlockState().getValue(ThrusterBlock.COSMETIC)) {
                 level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH,
                         SoundSource.BLOCKS, 0.25f, 1f);
             }
@@ -210,7 +210,7 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
         smeltItems();
 
         // Thruster Sound
-        if (getBlockState().getValue(ThrusterBlock.PLAY_SOUND)) thrusterSoundLoop();
+        if (getBlockState().getValue(ThrusterBlock.COSMETIC)) thrusterSoundLoop();
     }
 
     // Smelts Items (duh) that are infront/below/above the Thruster

@@ -21,6 +21,7 @@ public class AerocaliTabs {
     private static final ResourceLocation AEROCALI_SECTION = ResourceLocation.fromNamespaceAndPath(AeronauticsCalibrated.MOD_ID, "aerocali");
     private static boolean initialized = false;
 
+    // Register the Tab Section "Calibrated" in The Aeronautics Tab
     public static synchronized void registerAerocaliTab() {
         if (initialized) {
             return;
@@ -42,6 +43,7 @@ public class AerocaliTabs {
         initialized = true;
     }
 
+    // Helper Method for Registering every Item
     private static void registerTabItem(String path, Supplier<Item> item) {
         SimulatedRegistrate.TAB_ITEMS.add(item);
         SimulatedRegistrate.ITEM_TO_SECTION.put(ResourceLocation.tryBuild(AeronauticsCalibrated.MOD_ID, path), AEROCALI_SECTION);

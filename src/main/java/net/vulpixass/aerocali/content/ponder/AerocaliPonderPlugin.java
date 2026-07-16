@@ -37,6 +37,7 @@ public class AerocaliPonderPlugin extends CreatePonderPlugin {
 
         PonderTagRegistrationHelper<DeferredHolder<?, ?>> holderHelper = helper.withKeyFunction(DeferredHolder::getId);
         holderHelper.addToTag(aerocaliGroupId).add(AerocaliBlocks.THRUSTER_ITEM).add(AerocaliItems.IONIZED_THERMAL_MECHANISM)
-                .add(AerocaliBlocks.GENERATOR_ITEM).add(AerocaliBlocks.MECHANICAL_ANVIL_ITEM).add(AerocaliBlocks.CABLE_ITEM).add(AerocaliBlocks.TRACKER_ITEM);
+                .add(AerocaliBlocks.GENERATOR_ITEM).add(AerocaliBlocks.MECHANICAL_ANVIL_ITEM).add(AerocaliBlocks.CABLE_ITEM).add(AerocaliBlocks.TRACKER_ITEM)
+                .add(AerocaliItems.NOZZLE_COVER);
     }
 }

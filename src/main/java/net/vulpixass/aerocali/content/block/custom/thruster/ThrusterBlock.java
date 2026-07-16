@@ -56,7 +56,7 @@ public class ThrusterBlock extends BasePropellerBlock {
 
     public static final BooleanProperty ION_MODE = BooleanProperty.create("ion_mode");
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
-    public static final BooleanProperty PLAY_SOUND = BooleanProperty.create("play_sound");
+    public static final BooleanProperty COSMETIC = BooleanProperty.create("cosmetic");
 
     // Defines and sets custom Values to the Blocks Properties
     public ThrusterBlock(BlockBehaviour.Properties props) {
@@ -66,7 +66,7 @@ public class ThrusterBlock extends BasePropellerBlock {
                 .setValue(REVERSED, false)
                 .setValue(ION_MODE, false)
                 .setValue(POWERED, false)
-                .setValue(PLAY_SOUND, true));
+                .setValue(COSMETIC, true));
     }
 
     @Override
@@ -79,7 +79,7 @@ public class ThrusterBlock extends BasePropellerBlock {
 
         if (ctx.getPlayer() != null && ctx.getPlayer().isShiftKeyDown()) facing = facing.getOpposite();
         return this.defaultBlockState().setValue(FACING, facing).setValue(ION_MODE, false).setValue(POWERED, false)
-                .setValue(PLAY_SOUND, true);
+                .setValue(COSMETIC, true);
     }
 
     @Override
@@ -106,14 +106,14 @@ public class ThrusterBlock extends BasePropellerBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, REVERSED, ION_MODE, POWERED, PLAY_SOUND);
+        builder.add(FACING, REVERSED, ION_MODE, POWERED, COSMETIC);
     }
 
     @Override
     protected void attack(BlockState state, Level level, BlockPos pos, Player player) {
         if (level.isClientSide) return;
         if (player.getMainHandItem().is(AllItems.WRENCH) && player.isShiftKeyDown()) {
-            level.setBlock(pos, state.setValue(PLAY_SOUND, !state.getValue(PLAY_SOUND)), 3);
+            level.setBlock(pos, state.setValue(COSMETIC, !state.getValue(COSMETIC)), 3);
             AllSoundEvents.WRENCH_ROTATE.playFrom(player);
         }
     }

@@ -57,6 +57,8 @@
   "aerocali.ponder.thruster_upgrading.header": "How to upgrade the Thruster",
   "aerocali.ponder.anvil_functionality.header": "How the Mechanical Anvil works",
   "aerocali.ponder.cable_functionality.header": "How the Electron Cable works",
+  "aerocali.ponder.nozzle_cover_functionality.header": "How the Nozzle Cover works",
+  "aerocali.ponder.thruster_additional.header": "Some Additional Info for The Thruster",
 
   "aerocali.ponder.thruster_functionality.text_1": "This is the Thruster",
   "aerocali.ponder.thruster_functionality.text_2": "By pumping a Fuel like Lava into it...",
@@ -91,6 +93,12 @@
   "aerocali.ponder.cable_functionality.text_3": "When it does have power...",
   "aerocali.ponder.cable_functionality.text_4": "It turns On!",
   "aerocali.ponder.cable_functionality.text_5": "When other Cables are next to it, it transfers Power",
+
+  "aerocali.ponder.nozzle_cover_functionality.text_1": "Whenever the Thrust color from a Thruster becomes inconvenient for you...",
+  "aerocali.ponder.nozzle_cover_functionality.text_2": "You can add a colored Nozzle Cover to the Thruster to change its Color!",
+
+  "aerocali.ponder.thruster_additional.text_1": "A last QoL feature for the Thruster is that whenever you shift left click on it with a wrench...",
+  "aerocali.ponder.thruster_additional.text_2": "...The Thruster won't produce Sound or Particles!",
 
 
   "aerocali.configuration.trackerRange": "Tracker Range",

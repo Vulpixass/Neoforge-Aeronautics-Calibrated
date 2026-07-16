@@ -43,6 +43,7 @@ public class AerocaliBlockEntities {
             .register("cable", () -> BlockEntityType.Builder.of(CableBlockEntity::new, AerocaliBlocks.CABLE
                     .get()).build(null));
 
+    // Sorta Terrible Decision of making 256 Mechanical Anvils with each a custom Mass
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MechanicalAnvilBlockEntity>> MECHANICAL_ANVIL =
             BLOCK_ENTITIES.register("mechanical_anvil", () -> {
                 Block[] anvils = new Block[256];

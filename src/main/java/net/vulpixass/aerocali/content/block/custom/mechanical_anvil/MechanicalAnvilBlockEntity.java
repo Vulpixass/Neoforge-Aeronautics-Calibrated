@@ -32,7 +32,7 @@ public class MechanicalAnvilBlockEntity extends KineticBlockEntity {
         if (level == null || level.isClientSide) return;
 
         double rpm = Math.abs(getSpeed());
-        int index = (int) Mth.clamp(rpm, 0, 255); // clamp to 0–255
+        int index = (int) Mth.clamp(rpm, 0, 255);
 
         BlockState current = getBlockState();
 
@@ -45,10 +45,7 @@ public class MechanicalAnvilBlockEntity extends KineticBlockEntity {
 
         // If the block is not the correct variant → swap it
         if (!current.is(AerocaliBlocks.MECHANICAL_ANVILS[index].get())) {
-
-            BlockState newState = AerocaliBlocks.MECHANICAL_ANVILS[index]
-                    .get()
-                    .defaultBlockState();
+            BlockState newState = AerocaliBlocks.MECHANICAL_ANVILS[index].get().defaultBlockState();
 
             level.setBlock(worldPosition, newState, 3);
 
@@ -59,7 +56,7 @@ public class MechanicalAnvilBlockEntity extends KineticBlockEntity {
                         SoundSource.BLOCKS);
             }
 
-            wait = 5; // small cooldown
+            wait = 5;
         }
 
         lastRPM = rpm;

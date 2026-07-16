@@ -1,5 +1,6 @@
 package net.vulpixass.aerocali.content.ponder;
 
+import com.simibubi.create.AllItems;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import com.tterrag.registrate.util.entry.ItemProviderEntry;
 import net.createmod.catnip.math.Pointing;
@@ -9,10 +10,13 @@ import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.foundation.element.InputWindowElement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.RedStoneWireBlock;
@@ -51,6 +55,82 @@ public class PonderScenes {
 
         helper.forComponents(AerocaliBlocks.MECHANICAL_ANVIL_ITEM)
                 .addStoryBoard("anvil_functionality", PonderScenes::anvilFunctionality, aerocaliGroupId);
+
+        helper.forComponents(AerocaliItems.NOZZLE_COVER)
+                .addStoryBoard("nozzle_cover_functionality", PonderScenes::nozzleCoverFunctionality, aerocaliGroupId);
+
+        helper.forComponents(AerocaliBlocks.THRUSTER).addStoryBoard("thruster_additional", PonderScenes::thrusterAdditional, aerocaliGroupId);
+    }
+    public static void thrusterAdditional(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+
+        BlockPos thrusterPos = util.grid().at(2, 1, 1);
+        Vec3 thrusterVector = util.vector().blockSurface(thrusterPos, Direction.UP);
+
+        scene.title("thruster_additional", "Some Additional Info for The Thruster");
+        scene.rotateCameraY(90);
+        scene.configureBasePlate(1, 0, 3);
+        scene.world().setKineticSpeed(util.select().everywhere(), 32f);
+
+        scene.world().showSection(util.select().everywhere(), Direction.DOWN);
+
+        scene.idle(10);
+        scene.overlay().showText(50).text("A last QoL feature for the Thruster is that whenever you shift left click on it with a wrench...")
+                .attachKeyFrame().pointAt(util.vector().blockSurface(util.grid().at(2, 1, 1), Direction.UP)).placeNearTarget();
+        scene.idle(55);
+        scene.overlay().showControls(thrusterVector, Pointing.DOWN, 10).whileSneaking().leftClick().withItem(AllItems.WRENCH.asStack());
+        scene.idle(15);
+
+        scene.overlay().showText(30).text("...The Thruster won't produce Sound or Particles!")
+                .pointAt(util.vector().blockSurface(util.grid().at(2, 1, 1), Direction.UP)).placeNearTarget();
+        scene.idle(35);
+    }
+    public static void nozzleCoverFunctionality(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+
+        BlockPos thrusterPos = util.grid().at(2, 1, 1);
+        Vec3 thrusterVector = util.vector().blockSurface(thrusterPos, Direction.UP);
+        ItemStack nozzleCover = new ItemStack(AerocaliItems.NOZZLE_COVER.get());
+        nozzleCover.set(DataComponents.DYED_COLOR, new DyedItemColor(16711680, true));
+
+        scene.title("nozzle_cover_functionality", "How the Nozzle Cover works");
+        scene.rotateCameraY(90);
+        scene.world().setKineticSpeed(util.select().everywhere(), 32f);
+        scene.configureBasePlate(1, 0, 3);
+
+        scene.world().showSection(util.select().everywhere(), Direction.DOWN);
+
+        scene.idle(15);
+        scene.overlay().showText(50).text("Whenever the Thrust color from a Thruster becomes inconvenient for you...")
+                .attachKeyFrame().pointAt(util.vector().blockSurface(util.grid().at(2, 1, 1), Direction.UP)).placeNearTarget();
+        scene.idle(55);
+        for (int t = 0; t < 20; t++) {
+            scene.world().modifyBlockEntity(thrusterPos, ThrusterBlockEntity.class, thruster -> {
+                thruster.thrust = 500.0f;
+                thruster.ion = false;
+
+                thruster.spawnFlameParticles();
+            });
+            scene.idle(1);
+        }
+
+        scene.idle(10);
+        scene.overlay().showControls(thrusterVector, Pointing.DOWN, 10).rightClick().withItem(AerocaliItems.NOZZLE_COVER.toStack());
+        scene.idle(15);
+        scene.overlay().showText(40).text("...You can add a colored Nozzle Cover to the Thruster to change its Color!")
+               .pointAt(util.vector().blockSurface(util.grid().at(2, 1, 1), Direction.UP)).placeNearTarget();
+        scene.idle(30);
+
+        for (int t = 0; t < 20; t++) {
+            scene.world().modifyBlockEntity(thrusterPos, ThrusterBlockEntity.class, thruster -> {
+                thruster.thrust = 500.0f;
+                thruster.ion = false;
+
+                thruster.installNozzleCover(nozzleCover);
+                thruster.spawnFlameParticles();
+            });
+            scene.idle(1);
+        }
     }
 
     // Mechanical Anvil Functionality Scene
@@ -316,7 +396,7 @@ public class PonderScenes {
         // Spawns Particles of the Thruster
         for (int t = 0; t < 40; t++) {
             scene.world().modifyBlockEntity(thrusterPos, ThrusterBlockEntity.class, thruster -> {
-                thruster.thrust = 5.0f;
+                thruster.thrust = 500.0f;
                 thruster.ion = false;
 
                 thruster.spawnFlameParticles();
@@ -387,7 +467,7 @@ public class PonderScenes {
 
         for (int t = 0; t < 20; t++) {
             scene.world().modifyBlockEntity(thrusterPos, ThrusterBlockEntity.class, thruster -> {
-                thruster.thrust = 5.0f;
+                thruster.thrust = 500.0f;
                 thruster.ion = true;
 
                 thruster.spawnFlameParticles();
@@ -457,7 +537,7 @@ public class PonderScenes {
 
         for (int t = 0; t < 40; t++) {
             scene.world().modifyBlockEntity(new BlockPos(2, 1, 2), ThrusterBlockEntity.class, thruster -> {
-                thruster.thrust = 50.0f;
+                thruster.thrust = 500.0f;
                 thruster.ion = false;
 
                 thruster.spawnFlameParticles();
