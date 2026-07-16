@@ -1,0 +1,6 @@
+{
+  "selector": "aerocali:mechanical_anvil_75",
+  "properties": {
+    "sable:mass": 75.0
+  }
+}

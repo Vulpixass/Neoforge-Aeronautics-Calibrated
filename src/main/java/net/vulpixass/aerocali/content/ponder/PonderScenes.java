@@ -49,7 +49,7 @@ public class PonderScenes {
         helper.forComponents(AerocaliBlocks.CABLE)
                 .addStoryBoard("cable_functionality", PonderScenes::cableFunctionality, aerocaliGroupId);
 
-        helper.forComponents(AerocaliBlocks.MECHANICAL_ANVIL)
+        helper.forComponents(AerocaliBlocks.MECHANICAL_ANVIL_ITEM)
                 .addStoryBoard("anvil_functionality", PonderScenes::anvilFunctionality, aerocaliGroupId);
     }
 
@@ -79,27 +79,27 @@ public class PonderScenes {
         scene.idle(65);
 
         scene.world().setKineticSpeed(util.select().everywhere(), 0f);
-        scene.overlay().showText(30).text("The Anvil can change its mass to 4 Values:")
+        scene.overlay().showText(30).text("The Anvil can change its mass to be the exact RPM inputted, for example:")
                 .attachKeyFrame().pointAt(util.vector().blockSurface(util.grid().at(2, 1, 2), Direction.UP)).placeNearTarget();
         scene.idle(35);
 
         scene.world().setKineticSpeed(util.select().everywhere(), 16f);
-        scene.overlay().showText(30).text("Super Light")
+        scene.overlay().showText(30).text("16 KPG")
                 .pointAt(util.vector().blockSurface(util.grid().at(2, 1, 2), Direction.UP)).placeNearTarget();
         scene.idle(35);
 
         scene.world().setKineticSpeed(util.select().everywhere(), 32f);
-        scene.overlay().showText(30).text("Light")
+        scene.overlay().showText(30).text("32 KPG")
                 .pointAt(util.vector().blockSurface(util.grid().at(2, 1, 2), Direction.UP)).placeNearTarget();
         scene.idle(35);
 
         scene.world().setKineticSpeed(util.select().everywhere(), 64f);
-        scene.overlay().showText(30).text("Heavy")
+        scene.overlay().showText(30).text("64 KPG")
                 .pointAt(util.vector().blockSurface(util.grid().at(2, 1, 2), Direction.UP)).placeNearTarget();
         scene.idle(35);
 
         scene.world().setKineticSpeed(util.select().everywhere(), 128f);
-        scene.overlay().showText(40).text("And Lastly Super Heavy")
+        scene.overlay().showText(40).text("Up until a Cap of 256 KPG")
                 .pointAt(util.vector().blockSurface(util.grid().at(2, 1, 2), Direction.UP)).placeNearTarget();
         scene.idle(45);
     }

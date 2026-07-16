@@ -1,38 +1,49 @@
 package net.vulpixass.aerocali.content;
 
+import dev.simulated_team.simulated.client.sections.SimulatedSection;
+import dev.simulated_team.simulated.registrate.SimulatedRegistrate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.vulpixass.aerocali.AeronauticsCalibrated;
 import net.vulpixass.aerocali.content.block.AerocaliBlocks;
 import net.vulpixass.aerocali.content.item.AerocaliItems;
 
-public class AerocaliTabs {
-    // Register all Aerocali Tabs aka only one
-    public static final DeferredRegister<CreativeModeTab> AEROCALI_TABS =
-            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "aerocali");
+import java.util.Arrays;
+import java.util.function.Supplier;
 
-    // The main Aerocali Tab
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> AEROCALI_TAB =
-            AEROCALI_TABS.register("aerocali_tab", () -> CreativeModeTab.builder()
-                    .title(Component.translatable("itemGroup.aerocali_tab"))
-                    .icon(() -> new ItemStack(AerocaliBlocks.THRUSTER_ITEM.get()))
-                    .displayItems((parameters, output) -> {
-                        output.accept(AerocaliItems.NAVIGATION_ELEMENT.get());
-                        output.accept(AerocaliItems.THERMAL_MECHANISM.get());
-                        output.accept(AerocaliItems.IONIZED_THERMAL_MECHANISM.get());
-                        output.accept(AerocaliBlocks.THRUSTER_ITEM.get());
-                        output.accept(AerocaliBlocks.CABLE_ITEM.get());
-                        output.accept(AerocaliBlocks.GENERATOR_ITEM.get());
-                        output.accept(AerocaliBlocks.INDUSTRIAL_GENERATOR_ITEM.get());
-                        output.accept(AerocaliBlocks.CREATIVE_GENERATOR_ITEM.get());
-                        output.accept(AerocaliBlocks.MECHANICAL_ANVIL_ITEM.get());
-                        output.accept(AerocaliBlocks.TRACKER_ITEM.get());
-                        output.accept(AerocaliItems.TRAVERSE_BOARD.get());
-                        output.accept(AerocaliItems.SURVIVAL_PHYSICS_STAFF.get());
-                    })
-                    .build()
-            );
+public class AerocaliTabs {
+    private static final ResourceLocation AEROCALI_SECTION = ResourceLocation.fromNamespaceAndPath(AeronauticsCalibrated.MOD_ID, "aerocali");
+    private static boolean initialized = false;
+
+    public static synchronized void registerAerocaliTab() {
+        if (initialized) {
+            return;
+        }
+        registerTabItem("thruster", () -> AerocaliBlocks.THRUSTER.get().asItem());
+        registerTabItem("cable", () -> AerocaliBlocks.CABLE.get().asItem());
+        registerTabItem("generator", () -> AerocaliBlocks.GENERATOR.get().asItem());
+        registerTabItem("industrial_generator", () -> AerocaliBlocks.INDUSTRIAL_GENERATOR.get().asItem());
+        registerTabItem("creative_generator", () -> AerocaliBlocks.CREATIVE_GENERATOR.get().asItem());
+        registerTabItem("mechanical_anvil", () -> AerocaliBlocks.MECHANICAL_ANVIL_ITEM.get().asItem());
+        registerTabItem("tracker", () -> AerocaliBlocks.TRACKER.get().asItem());
+
+        registerTabItem("navigation_element", AerocaliItems.NAVIGATION_ELEMENT::get);
+        registerTabItem("thermal_mechanism", AerocaliItems.THERMAL_MECHANISM::get);
+        registerTabItem("ionized_thermal_mechanism", AerocaliItems.IONIZED_THERMAL_MECHANISM::get);
+        registerTabItem("nozzle_cover", AerocaliItems.NOZZLE_COVER::get);
+        registerTabItem("traverse_board", AerocaliItems.TRAVERSE_BOARD::get);
+
+        initialized = true;
+    }
+
+    private static void registerTabItem(String path, Supplier<Item> item) {
+        SimulatedRegistrate.TAB_ITEMS.add(item);
+        SimulatedRegistrate.ITEM_TO_SECTION.put(ResourceLocation.tryBuild(AeronauticsCalibrated.MOD_ID, path), AEROCALI_SECTION);
+    }
 }

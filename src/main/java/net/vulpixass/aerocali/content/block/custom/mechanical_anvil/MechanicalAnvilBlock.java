@@ -19,16 +19,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.vulpixass.aerocali.content.AerocaliBlockEntities;
 
 public class MechanicalAnvilBlock extends KineticBlock implements IBE<MechanicalAnvilBlockEntity> {
-    public static final IntegerProperty MASS = IntegerProperty.create("mass", 0, 3);
     public MechanicalAnvilBlock(Properties properties, int value) {
         super(properties);
-        this.registerDefaultState(this.defaultBlockState().setValue(MASS, value));
+        this.registerDefaultState(this.defaultBlockState());
     }
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(MASS);
-    }
-
     @Override
     public Direction.Axis getRotationAxis(BlockState blockState) {
         return Direction.Axis.Y;

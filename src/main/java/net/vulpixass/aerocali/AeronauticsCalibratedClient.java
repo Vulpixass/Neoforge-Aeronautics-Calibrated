@@ -73,4 +73,19 @@ public class AeronauticsCalibratedClient {
         event.registerBlockEntityRenderer(AerocaliBlockEntities.TRACKER.get(), NavigationTrackerRenderer::new);
         event.registerBlockEntityRenderer(AerocaliBlockEntities.MECHANICAL_ANVIL.get(), MechanicalAnvilRenderer::new);
     }
+
+    @SubscribeEvent
+    public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        // The lambda registers logic for our specific item, targeting specific tint indices
+        event.register((stack, tintIndex) -> {
+            if (tintIndex == 1) {
+                if (stack.has(DataComponents.DYED_COLOR)) {
+                    DyedItemColor dyedColor = stack.get(DataComponents.DYED_COLOR);
+                    System.out.println(dyedColor.rgb());
+                    return dyedColor.rgb() | 0xFF000000;
+                }
+            }
+            return 0xFFFFFFFF;
+        }, AerocaliItems.NOZZLE_COVER.get());
+    }
 }

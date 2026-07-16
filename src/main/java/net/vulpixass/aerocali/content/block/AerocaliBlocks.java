@@ -52,20 +52,19 @@ public class AerocaliBlocks {
     public static final DeferredItem<BlockItem> TRACKER_ITEM = ITEMS.register("tracker",
             () -> new BlockItem(AerocaliBlocks.TRACKER.get(), new Item.Properties()));
 
-    public static final DeferredHolder<Block, MechanicalAnvilBlock> MECHANICAL_ANVIL =
-            BLOCKS.register("mechanical_anvil",
-                    () -> new MechanicalAnvilBlock(Block.Properties.of().strength(2f), 0));
-    public static final DeferredHolder<Block, MechanicalAnvilBlock> LIGHT_MECHANICAL_ANVIL =
-            BLOCKS.register("light_mechanical_anvil",
-                    () -> new MechanicalAnvilBlock(Block.Properties.of().strength(2f), 1));
-    public static final DeferredHolder<Block, MechanicalAnvilBlock> HEAVY_MECHANICAL_ANVIL =
-            BLOCKS.register("heavy_mechanical_anvil",
-                    () -> new MechanicalAnvilBlock(Block.Properties.of().strength(2f), 2));
-    public static final DeferredHolder<Block, MechanicalAnvilBlock> SUPER_HEAVY_MECHANICAL_ANVIL =
-            BLOCKS.register("super_heavy_mechanical_anvil",
-                    () -> new MechanicalAnvilBlock(Block.Properties.of().strength(2f), 3));
-    public static final DeferredItem<BlockItem> MECHANICAL_ANVIL_ITEM = ITEMS.register("mechanical_anvil",
-            () -> new BlockItem(AerocaliBlocks.MECHANICAL_ANVIL.get(), new Item.Properties()));
+    public static final DeferredHolder<Block, MechanicalAnvilBlock>[] MECHANICAL_ANVILS = new DeferredHolder[256];
+
+    static {
+        for (int i = 0; i < 256; i++) {
+            final int mass = i;
+            MECHANICAL_ANVILS[i] = BLOCKS.register("mechanical_anvil_" + i, () -> new MechanicalAnvilBlock(Block.Properties.of().strength(2f), mass));
+        }
+    }
+
+    // Optional: register ONE item that places mechanical_anvil_0
+    public static final DeferredItem<BlockItem> MECHANICAL_ANVIL_ITEM =
+            ITEMS.register("mechanical_anvil_0",
+                    () -> new BlockItem(MECHANICAL_ANVILS[0].get(), new Item.Properties()));
 
     public static final DeferredHolder<Block, CableBlock> CABLE =
             BLOCKS.register("cable",

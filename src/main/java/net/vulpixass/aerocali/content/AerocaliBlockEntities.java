@@ -1,6 +1,7 @@
 package net.vulpixass.aerocali.content;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -43,14 +44,9 @@ public class AerocaliBlockEntities {
                     .get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MechanicalAnvilBlockEntity>> MECHANICAL_ANVIL =
-            BLOCK_ENTITIES.register("mechanical_anvil",
-                    () -> BlockEntityType.Builder.of(
-                            MechanicalAnvilBlockEntity::new,
-                            AerocaliBlocks.MECHANICAL_ANVIL.get(),
-                            AerocaliBlocks.LIGHT_MECHANICAL_ANVIL.get(),
-                            AerocaliBlocks.HEAVY_MECHANICAL_ANVIL.get(),
-                            AerocaliBlocks.SUPER_HEAVY_MECHANICAL_ANVIL.get()
-                    ).build(null)
-            );
-
+            BLOCK_ENTITIES.register("mechanical_anvil", () -> {
+                Block[] anvils = new Block[256];
+                for (int i = 0; i < 256; i++) {anvils[i] = AerocaliBlocks.MECHANICAL_ANVILS[i].get();}
+                return BlockEntityType.Builder.of(MechanicalAnvilBlockEntity::new, anvils).build(null);
+            });
 }

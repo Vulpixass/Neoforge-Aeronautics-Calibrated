@@ -5,7 +5,7 @@
   "block.aerocali.creative_generator": "Creative Generator",
   "block.aerocali.tracker": "Navigation Tracker",
   "block.aerocali.cable": "Electron Cable",
-  "block.aerocali.mechanical_anvil": "Mechanical Anvil",
+  "block.aerocali.mechanical_anvil_0": "Mechanical Anvil",
 
 
   "item.aerocali.ion_upgrade": "Ion Thruster Upgrade",
@@ -19,7 +19,7 @@
   "item.aerocali.survival_physics_staff": "Physics Staff",
 
 
-  "itemGroup.aerocali_tab": "Aeronautics: Calibrated",
+  "simulated.simulated_section.aerocali": "Calibrated",
 
   "aerocali.ponder.tag.aerocali": "Aeronautics: Calibrated",
   "aerocali.ponder.tag.aerocali.description": "All Ponders currently available and done in Aeronautics: Calibrated.",
@@ -80,11 +80,11 @@
   "aerocali.ponder.anvil_functionality.text_1": "This is the Mechanical Anvil.",
   "aerocali.ponder.anvil_functionality.text_2": "Depending on the RPM inputted...",
   "aerocali.ponder.anvil_functionality.text_3": "The Anvil will change its Mass!",
-  "aerocali.ponder.anvil_functionality.text_4": "The Anvil can change its mass to 4 Values:",
-  "aerocali.ponder.anvil_functionality.text_5": "§bSuper Light",
-  "aerocali.ponder.anvil_functionality.text_6": "§aLight",
-  "aerocali.ponder.anvil_functionality.text_7": "§eHeavy",
-  "aerocali.ponder.anvil_functionality.text_8": "And Lastly §cSuper Heavy",
+  "aerocali.ponder.anvil_functionality.text_4": "The Anvil can change its mass to be the exact RPM inputted, for example:",
+  "aerocali.ponder.anvil_functionality.text_5": "16 KPG",
+  "aerocali.ponder.anvil_functionality.text_6": "32 KPG",
+  "aerocali.ponder.anvil_functionality.text_7": "64 KPG",
+  "aerocali.ponder.anvil_functionality.text_8": "Up until a Cap of 256 KPG",
 
   "aerocali.ponder.cable_functionality.text_1": "This is an Electron Cable.",
   "aerocali.ponder.cable_functionality.text_2": "It serves as a way to transfer FE from Point A to B",

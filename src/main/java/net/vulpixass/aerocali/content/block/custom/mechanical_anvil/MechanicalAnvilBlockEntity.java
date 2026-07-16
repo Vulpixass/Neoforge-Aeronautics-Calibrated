@@ -12,52 +12,56 @@ import net.vulpixass.aerocali.content.AerocaliBlockEntities;
 import net.vulpixass.aerocali.content.block.AerocaliBlocks;
 
 public class MechanicalAnvilBlockEntity extends KineticBlockEntity {
+
     public float clientHeight = 0;
     private double lastRPM = 0;
     private int wait = 0;
 
     public MechanicalAnvilBlockEntity(BlockPos pos, BlockState state) {
         super(AerocaliBlockEntities.MECHANICAL_ANVIL.get(), pos, state);
-        // initialize client height based on current RPM
+
         if (level != null && level.isClientSide) {
             float rpm = Math.abs(getSpeed());
-            clientHeight = Mth.clamp(rpm / 128f, 0f, 1f) * 0.35f;
+            clientHeight = Mth.clamp(rpm / 255f, 0f, 1f) * 0.35f;
         }
     }
-
 
     @Override
     public void tick() {
         super.tick();
+        if (level == null || level.isClientSide) return;
 
         double rpm = Math.abs(getSpeed());
-        int level = computeMassLevel(rpm);
+        int index = (int) Mth.clamp(rpm, 0, 255); // clamp to 0–255
 
-        BlockState state = getBlockState();
-        int oldLevel = state.getValue(MechanicalAnvilBlock.MASS);
+        BlockState current = getBlockState();
 
-        // on Mass changed -> swap block for physics
-        if (oldLevel != level && wait == 0) {
-            // play sound
-            // pick correct block type for physics
-            BlockState newState = switch (level) {
-                case 1 -> AerocaliBlocks.LIGHT_MECHANICAL_ANVIL.get().defaultBlockState();
-                case 2 -> AerocaliBlocks.HEAVY_MECHANICAL_ANVIL.get().defaultBlockState();
-                case 3 -> AerocaliBlocks.SUPER_HEAVY_MECHANICAL_ANVIL.get().defaultBlockState();
-                default -> AerocaliBlocks.MECHANICAL_ANVIL.get().defaultBlockState();
-            };
-
-            newState = newState.setValue(MechanicalAnvilBlock.MASS, level);
-            getLevel().setBlock(worldPosition, newState, 3);
-
-            wait = 10;
+        // Prevent rapid flickering
+        if (wait > 0) {
+            wait--;
+            lastRPM = rpm;
+            return;
         }
 
-        if (lastRPM != rpm) {
-            getLevel().playSound(null, worldPosition, SimSoundEvents.DOCKING_CONNECTOR_EXTENDS.event(), SoundSource.BLOCKS);
+        // If the block is not the correct variant → swap it
+        if (!current.is(AerocaliBlocks.MECHANICAL_ANVILS[index].get())) {
+
+            BlockState newState = AerocaliBlocks.MECHANICAL_ANVILS[index]
+                    .get()
+                    .defaultBlockState();
+
+            level.setBlock(worldPosition, newState, 3);
+
+            // Play sound on RPM change
+            if (lastRPM != rpm) {
+                level.playSound(null, worldPosition,
+                        SimSoundEvents.DOCKING_CONNECTOR_EXTENDS.event(),
+                        SoundSource.BLOCKS);
+            }
+
+            wait = 5; // small cooldown
         }
 
-        if (wait > 0) wait--;
         lastRPM = rpm;
     }
 
@@ -75,13 +79,5 @@ public class MechanicalAnvilBlockEntity extends KineticBlockEntity {
         if (clientPacket && tag.contains("ClientHeight")) {
             clientHeight = tag.getFloat("ClientHeight");
         }
-
-    }
-
-    private int computeMassLevel(double rpm) {
-        if (rpm < 32) return 0;
-        if (rpm < 64) return 1;
-        if (rpm < 128) return 2;
-        return 3;
     }
 }

@@ -3,6 +3,7 @@ package net.vulpixass.aerocali;
 import com.mojang.logging.LogUtils;
 import dev.ryanhcode.sable.command.SableAssembleCommands;
 import dev.ryanhcode.sable.companion.math.Pose3d;
+import dev.ryanhcode.sable.mixin.block_properties.BlockStateMixin;
 import dev.simulated_team.simulated.content.blocks.nav_table.navigation_target.NavigationTarget;
 import dev.simulated_team.simulated.index.SimDataComponents;
 import dev.simulated_team.simulated.index.SimRegistries;
@@ -83,7 +84,6 @@ public class AeronauticsCalibrated {
 
         AerocaliBlocks.BLOCKS.register(modEventBus);
         AerocaliItems.ITEMS.register(modEventBus);
-        AerocaliTabs.AEROCALI_TABS.register(modEventBus);
 
         AerocaliTags.Fluids.register();
 
@@ -101,19 +101,23 @@ public class AeronauticsCalibrated {
         event.enqueueWork(() -> {
             NAV_TARGET_DATA = new NavDataStorage<>(NAV_TARGET.get(), () -> new NavTargetData(0, 0, 0, "minecraft:overworld"),
                     Function.identity());
+            AerocaliTabs.registerAerocaliTab();
+            registerCauldronInteractions();
         });
-        registerCauldronInteractions();
     }
 
     // Add all the items to creative tabs
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
             event.accept(AerocaliBlocks.THRUSTER_ITEM);
+            event.accept(AerocaliBlocks.TRACKER_ITEM);
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(AerocaliItems.THERMAL_MECHANISM);
             event.accept(AerocaliItems.IONIZED_THERMAL_MECHANISM);
             event.accept(AerocaliItems.NAVIGATION_ELEMENT);
             event.accept(AerocaliItems.SURVIVAL_PHYSICS_STAFF);
+            event.accept(AerocaliItems.NOZZLE_COVER);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(AerocaliItems.THERMAL_MECHANISM);
@@ -125,6 +129,7 @@ public class AeronauticsCalibrated {
             event.accept(AerocaliBlocks.INDUSTRIAL_GENERATOR_ITEM);
             event.accept(AerocaliBlocks.CREATIVE_GENERATOR_ITEM);
             event.accept(AerocaliBlocks.MECHANICAL_ANVIL_ITEM);
+            event.accept(AerocaliBlocks.TRACKER_ITEM);
             event.accept(AerocaliBlocks.CABLE_ITEM);
         }
     }

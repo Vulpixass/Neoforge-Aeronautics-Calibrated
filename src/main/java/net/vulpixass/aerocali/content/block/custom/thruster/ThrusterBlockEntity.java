@@ -82,7 +82,6 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
 
     @Override
     public void onActiveTick() {
-        if (this.prop != null) {this.prop.pushEntities();}
         spawnFlameParticles();
     }
 
@@ -273,21 +272,23 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
             Direction out = getBlockDirection();
             Vec3 dir = new Vec3(out.getStepX(), out.getStepY(), out.getStepZ()).normalize();
 
-            double coneLength = 3.5 + thrust * 0.15;
-            double coneRadius = 0.3 + thrust * 0.01;
+            double length = 5;
 
-            Vec3 start = Vec3.atCenterOf(worldPosition).add(dir.scale(0.6));
-            Vec3 end = start.add(dir.scale(coneLength));
+            Vec3 localStart = Vec3.atCenterOf(worldPosition).add(dir.scale(0.6));
+            Vec3 localEnd = localStart.add(dir.scale(length));
 
-            AABB box = new AABB(start, end).inflate(coneRadius);
+            Vec3 physStart = Sable.HELPER.projectOutOfSubLevel(level, localStart);
+            Vec3 physEnd  = Sable.HELPER.projectOutOfSubLevel(level, localEnd);
+
+            AABB box = new AABB(physStart, physEnd);
             List<Entity> entities = level.getEntities(null, box);
 
             for (Entity e : entities) {
                 if (e instanceof LivingEntity living) {
-                    Vec3 toEntity = living.position().subtract(start);
+                    Vec3 toEntity = living.position().subtract(physStart);
                     double dist = toEntity.length();
                     Vec3 norm = toEntity.normalize();
-                    if (norm.dot(dir) > 0.82 && dist <= coneLength) {
+                    if (norm.dot(dir) > 0.82 && dist <= length) {
                         living.hurt(level.damageSources().inFire(), 2.0f);
                         Block fireType = ion ? Blocks.SOUL_FIRE : Blocks.FIRE;
                         BlockPos pos = living.blockPosition();
