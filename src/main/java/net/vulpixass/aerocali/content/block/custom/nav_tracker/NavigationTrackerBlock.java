@@ -3,47 +3,88 @@ package net.vulpixass.aerocali.content.block.custom.nav_tracker;
 import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
 import com.simibubi.create.content.kinetics.simpleRelays.ShaftBlock;
 import com.simibubi.create.foundation.block.IBE;
-import dev.ryanhcode.sable.Sable;
 import dev.simulated_team.simulated.content.blocks.nav_table.NavTableBlockEntity;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.NameTagItem;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.vulpixass.aerocali.content.AerocaliBlockEntities;
 import net.vulpixass.aerocali.content.item.custom.NavigationElementItem;
 import net.vulpixass.aerocali.util.TrackerMode;
 
-import java.util.List;
-
 public class NavigationTrackerBlock extends DirectionalKineticBlock implements IBE<NavigationTrackerBlockEntity> {
+    public static final VoxelShape BASE = Shapes.or(
+            Block.box(0, 0.1, 0, 16, 2.1, 16),
+            Block.box(4, -5.9, 4, 12, -2.9, 12),
+            Block.box(2, -2.9, 2, 14, 0.1, 14),
+            Block.box(-4, 0.1, 6.4, 0, 2.1, 9.6),
+            Block.box(6.5, 0.1, 16, 9.7, 2.1, 20),
+            Block.box(6.4, 0.1, -4, 9.6, 2.1, 0),
+            Block.box(16, 0.1, 6.2, 20, 2.1, 9.4),
+            Block.box(-1, 2.1, -1, 17, 3.1, 17),
+            Block.box(2, 3.1, 2, 14, 8.1, 14),
+            Block.box(6, 5.1, 14, 10, 6.1, 17),
+            Block.box(6, 5.1, -1, 10, 6.1, 2),
+            Block.box(-1, 5.1, 6, 2, 6.1, 10),
+            Block.box(14, 5.1, 6, 17, 6.1, 10),
+            Block.box(2, 3.1, 14, 3, 8.1, 15),
+            Block.box(-1, 3.1, 17, 17, 4.1, 18),
+            Block.box(-2, 3.1, -1, -1, 4.1, 18),
+            Block.box(-2, 3.1, -2, 17, 4.1, -1),
+            Block.box(17, 3.1, -2, 18, 4.1, 18),
+            Block.box(1, 3.1, 13, 2, 8.1, 14),
+            Block.box(1, 3.1, 2, 2, 8.1, 3),
+            Block.box(2, 3.1, 1, 3, 8.1, 2),
+            Block.box(13, 3.1, 1, 14, 8.1, 2),
+            Block.box(14, 3.1, 2, 15, 8.1, 3),
+            Block.box(14, 3.1, 13, 15, 8.1, 14),
+            Block.box(13, 3.1, 14, 14, 8.1, 15),
+            Block.box(12, 9.1, 2, 14, 11.1, 4),
+            Block.box(12, 11.1, 3, 13, 13.1, 4),
+            Block.box(3, 11.1, 3, 4, 13.1, 4),
+            Block.box(12, 11.1, 12, 13, 13.1, 13),
+            Block.box(3, 11.1, 12, 4, 13.1, 13),
+            Block.box(2, 9.1, 2, 4, 11.1, 4),
+            Block.box(5, 9.1, 5, 11, 12.1, 11),
+            Block.box(5, 9.1, 11, 11, 11.1, 12),
+            Block.box(11, 9.1, 5, 12, 11.1, 11),
+            Block.box(4, 9.1, 5, 5, 11.1, 11),
+            Block.box(5, 9.1, 4, 11, 11.1, 5),
+            Block.box(1, 8.1, 1, 15, 9.1, 15),
+            Block.box(12, 9.1, 12, 14, 11.1, 14),
+            Block.box(2, 9.1, 12, 4, 11.1, 14)
+    );
+
+    private static final VoxelShape COG_CORE   = Block.box(6, 2, 6, 10, 6, 10);
+    private static final VoxelShape SHAFT      = Block.box(6, 2, 6, 10, 16, 10);
+
+    private static final VoxelShape SHAPE = Shapes.or(BASE, COG_CORE, SHAFT);
+
     public NavigationTrackerBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
     }
+
+
 
     @Override
     public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) {
@@ -173,7 +214,7 @@ public class NavigationTrackerBlock extends DirectionalKineticBlock implements I
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return Block.box(-2, 1, -2, 18, 24, 18);
+        return SHAPE;
     }
 
     @Override

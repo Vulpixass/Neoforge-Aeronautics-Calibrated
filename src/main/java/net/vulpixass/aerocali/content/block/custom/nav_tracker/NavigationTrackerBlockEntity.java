@@ -180,13 +180,12 @@ public class NavigationTrackerBlockEntity extends KineticBlockEntity {
         int north = (int)(Math.max(0, nz) * 15);
         int south = (int)(Math.max(0, -nz) * 15);
 
-        int maxRange = AerocaliAllConfigs.common.trackerRange.get();
-        double scale = dist > maxRange ? 0 : (dist / maxRange);
+        double invScale = getInverseDistanceScale(dist);
 
-        east  *= scale;
-        west  *= scale;
-        south *= scale;
-        north *= scale;
+        east  = (int)(east  * invScale);
+        west  = (int)(west  * invScale);
+        south = (int)(south * invScale);
+        north = (int)(north * invScale);
 
         setSideSignal(Direction.EAST,  east);
         setSideSignal(Direction.WEST,  west);
@@ -232,13 +231,12 @@ public class NavigationTrackerBlockEntity extends KineticBlockEntity {
         int north = (int)(Math.max(0, nz) * 15);
         int south = (int)(Math.max(0, -nz) * 15);
 
-        int maxRange = AerocaliAllConfigs.common.trackerRange.get();
-        double scale = dist > maxRange ? 0 : (dist / maxRange);
+        double invScale = getInverseDistanceScale(dist);
 
-        east  *= scale;
-        west  *= scale;
-        south *= scale;
-        north *= scale;
+        east  = (int)(east  * invScale);
+        west  = (int)(west  * invScale);
+        south = (int)(south * invScale);
+        north = (int)(north * invScale);
 
         setSideSignal(Direction.EAST,  east);
         setSideSignal(Direction.WEST,  west);
@@ -278,13 +276,12 @@ public class NavigationTrackerBlockEntity extends KineticBlockEntity {
         int north = (int)(Math.max(0, nz) * 15);
         int south = (int)(Math.max(0, -nz) * 15);
 
-        int maxRange = AerocaliAllConfigs.common.trackerRange.get();
-        double scale = dist > maxRange ? 0 : (dist / maxRange);
+        double invScale = getInverseDistanceScale(dist);
 
-        east  *= scale;
-        west  *= scale;
-        south *= scale;
-        north *= scale;
+        east  = (int)(east  * invScale);
+        west  = (int)(west  * invScale);
+        south = (int)(south * invScale);
+        north = (int)(north * invScale);
 
         setSideSignal(Direction.EAST,  east);
         setSideSignal(Direction.WEST,  west);
@@ -400,6 +397,16 @@ public class NavigationTrackerBlockEntity extends KineticBlockEntity {
             this.cachedTarget = new NavTargetData(compound.getInt("TargetX"), compound.getInt("TargetY"), compound.getInt("TargetZ"),
                     compound.getString("Dimension"));
         }
+    }
+    private double getInverseDistanceScale(double dist) {
+        int maxRange = AerocaliAllConfigs.common.trackerRange.get();
+        double halfRange = maxRange / 2.0;
+
+        if (dist >= halfRange)
+            return 1.0;
+
+        double scale = dist / halfRange;
+        return Math.min(1.0, scale);
     }
 
     public @Nullable SubLevel getNearestSubLevel(Level level, BlockPos pos) {
