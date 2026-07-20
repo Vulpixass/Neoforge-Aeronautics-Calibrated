@@ -1,4 +1,4 @@
-package net.vulpixass.aerocali.util;
+package net.vulpixass.aerocali.util.classes;
 
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;

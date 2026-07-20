@@ -29,7 +29,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.vulpixass.aerocali.content.AerocaliBlockEntities;
 import net.vulpixass.aerocali.content.item.custom.NavigationElementItem;
-import net.vulpixass.aerocali.util.TrackerMode;
+import net.vulpixass.aerocali.util.enums.TrackerMode;
 
 public class NavigationTrackerBlock extends DirectionalKineticBlock implements IBE<NavigationTrackerBlockEntity> {
     public static final VoxelShape BASE = Shapes.or(

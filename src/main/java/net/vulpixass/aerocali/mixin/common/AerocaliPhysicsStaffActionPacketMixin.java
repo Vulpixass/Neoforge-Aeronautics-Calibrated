@@ -11,7 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.vulpixass.aerocali.content.item.AerocaliItems;
-import net.vulpixass.aerocali.util.JOMLConversion;
+import net.vulpixass.aerocali.util.classes.JOMLConversion;
 import org.joml.Vector3d;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

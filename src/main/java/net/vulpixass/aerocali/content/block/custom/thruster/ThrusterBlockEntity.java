@@ -40,7 +40,7 @@ import net.vulpixass.aerocali.content.particle.AerocaliParticles;
 import net.vulpixass.aerocali.content.particle.options.ThrusterParticleOptions;
 import net.vulpixass.aerocali.content.sound.AerocaliSounds;
 import net.vulpixass.aerocali.content.tags.AerocaliTags;
-import net.vulpixass.aerocali.util.JOMLConversion;
+import net.vulpixass.aerocali.util.classes.JOMLConversion;
 import net.vulpixass.aerocali.util.config.AerocaliAllConfigs;
 import org.joml.Vector3f;
 
