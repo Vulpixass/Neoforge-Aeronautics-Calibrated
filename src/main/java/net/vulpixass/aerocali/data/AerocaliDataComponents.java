@@ -1,7 +1,9 @@
 package net.vulpixass.aerocali.data;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.vulpixass.aerocali.AeronauticsCalibrated;
@@ -17,6 +19,10 @@ public class AerocaliDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<NavTargetData>> NAV_TARGET = DATA_COMPONENTS
             .register("nav_target", () -> DataComponentType.<NavTargetData>builder().persistent(NavTargetData.CODEC)
                     .networkSynchronized(NavTargetData.STREAM_CODEC).build());
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> TRACKER_OWNED =
+            DATA_COMPONENTS.register("tracker_owned", () -> DataComponentType.<Boolean>builder().persistent(Codec.BOOL)
+                    .networkSynchronized(ByteBufCodecs.BOOL).build());
 
     public static NavDataStorage<NavTargetData> NAV_TARGET_DATA;
 }

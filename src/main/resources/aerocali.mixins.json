@@ -3,7 +3,9 @@
   "package": "net.vulpixass.aerocali.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "common.AerocaliPhysicsStaffActionPacketMixin"
+    "common.AerocaliPhysicsStaffActionPacketMixin",
+    "common.NavTableBlockEntityMixin",
+    "common.NavTableBlockMixin"
   ],
   "client": [
     "client.AerocaliGuiGraphicsMixin",

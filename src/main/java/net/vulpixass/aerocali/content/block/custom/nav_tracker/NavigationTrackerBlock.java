@@ -22,13 +22,20 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.vulpixass.aerocali.content.AerocaliBlockEntities;
 import net.vulpixass.aerocali.content.item.custom.NavigationElementItem;
+import net.vulpixass.aerocali.content.item.data.NavTargetData;
+import net.vulpixass.aerocali.data.AerocaliDataComponents;
+import net.vulpixass.aerocali.util.config.AerocaliAllConfigs;
 import net.vulpixass.aerocali.util.enums.TrackerMode;
 
 public class NavigationTrackerBlock extends DirectionalKineticBlock implements IBE<NavigationTrackerBlockEntity> {
@@ -79,12 +86,12 @@ public class NavigationTrackerBlock extends DirectionalKineticBlock implements I
 
     private static final VoxelShape SHAPE = Shapes.or(BASE, COG_CORE, SHAFT);
 
+    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+
     public NavigationTrackerBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
+        this.registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
     }
-
-
 
     @Override
     public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) {
@@ -195,10 +202,7 @@ public class NavigationTrackerBlock extends DirectionalKineticBlock implements I
     public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof NavigationTrackerBlockEntity tracker) {
-            if (tracker.modeSelector.get() == TrackerMode.STANDARD) {
-                return tracker.getRedstoneLevel();
-            }
-            return tracker.getSideSignal(direction);
+            return tracker.getRedstoneLevel();
         }
         return 0;
     }
@@ -243,5 +247,10 @@ public class NavigationTrackerBlock extends DirectionalKineticBlock implements I
             }
         }
         return super.updateShape(state, direction, neighborState, level, currentPos, neighborPos);
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING);
     }
 }

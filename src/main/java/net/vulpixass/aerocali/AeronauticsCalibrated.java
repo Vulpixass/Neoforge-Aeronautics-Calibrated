@@ -61,8 +61,7 @@ import org.slf4j.Logger;
 
 import java.util.function.Function;
 
-import static net.vulpixass.aerocali.data.AerocaliDataComponents.NAV_TARGET;
-import static net.vulpixass.aerocali.data.AerocaliDataComponents.NAV_TARGET_DATA;
+import static net.vulpixass.aerocali.data.AerocaliDataComponents.*;
 
 @Mod(AeronauticsCalibrated.MOD_ID)
 public class AeronauticsCalibrated {
@@ -245,6 +244,8 @@ public class AeronauticsCalibrated {
     public static void onModifyDefaultComponents(ModifyDefaultComponentsEvent event) {
         // Give the Navigation Compass a default state
         event.modify(AerocaliItems.NAVIGATION_ELEMENT.get(), (builder) -> builder.set(SimDataComponents.TARGET, new NavTarget()));
+        event.modify(AerocaliItems.NAVIGATION_ELEMENT.get(), builder -> builder.set(TRACKER_OWNED.get(), false));
+
     }
 
     @SubscribeEvent
