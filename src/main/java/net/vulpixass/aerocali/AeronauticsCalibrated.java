@@ -156,7 +156,7 @@ public class AeronauticsCalibrated {
         // Thruster FE capability (ion mode)
         event.registerBlockEntity(AerocaliCapabilities.ENERGY, AerocaliBlockEntities.THRUSTER.get(),
                 (thruster, ctx) -> thruster.ion ? thruster.getEnergyStorage() : null);
-// Thruster fluid capability (normal mode)
+        // Thruster fluid capability (normal mode)
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, AerocaliBlockEntities.THRUSTER.get(),
                 (thruster, side) -> thruster.ion ? null : thruster.getFuelTank());
 
