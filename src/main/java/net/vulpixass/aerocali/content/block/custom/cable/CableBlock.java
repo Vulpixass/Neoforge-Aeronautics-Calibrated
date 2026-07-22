@@ -40,10 +40,10 @@ public class CableBlock extends Block implements IBE<CableBlockEntity> {
 
     private static final VoxelShape NORTH_SHAPE = Block.box(6.0, 6.0, 0.0, 10.0, 10.0, 5.0);
     private static final VoxelShape SOUTH_SHAPE = Block.box(6.0, 6.0, 11.0, 10.0, 10.0, 16.0);
-    private static final VoxelShape EAST_SHAPE  = Block.box(11.0, 6.0, 6.0, 16.0, 10.0, 10.0);
-    private static final VoxelShape WEST_SHAPE  = Block.box(0.0, 6.0, 6.0, 5.0, 10.0, 10.0);
-    private static final VoxelShape UP_SHAPE    = Block.box(6.0, 11.0, 6.0, 10.0, 16.0, 10.0);
-    private static final VoxelShape DOWN_SHAPE  = Block.box(6.0, 0.0, 6.0, 10.0, 5.0, 10.0);
+    private static final VoxelShape EAST_SHAPE = Block.box(11.0, 6.0, 6.0, 16.0, 10.0, 10.0);
+    private static final VoxelShape WEST_SHAPE = Block.box(0.0, 6.0, 6.0, 5.0, 10.0, 10.0);
+    private static final VoxelShape UP_SHAPE = Block.box(6.0, 11.0, 6.0, 10.0, 16.0, 10.0);
+    private static final VoxelShape DOWN_SHAPE = Block.box(6.0, 0.0, 6.0, 10.0, 5.0, 10.0);
 
     public CableBlock(Properties properties) {
         super(properties);
@@ -85,10 +85,10 @@ public class CableBlock extends Block implements IBE<CableBlockEntity> {
 
         if (state.getValue(NORTH)) shape = Shapes.or(shape, NORTH_SHAPE);
         if (state.getValue(SOUTH)) shape = Shapes.or(shape, SOUTH_SHAPE);
-        if (state.getValue(EAST))  shape = Shapes.or(shape, EAST_SHAPE);
-        if (state.getValue(WEST))  shape = Shapes.or(shape, WEST_SHAPE);
-        if (state.getValue(UP))    shape = Shapes.or(shape, UP_SHAPE);
-        if (state.getValue(DOWN))  shape = Shapes.or(shape, DOWN_SHAPE);
+        if (state.getValue(EAST)) shape = Shapes.or(shape, EAST_SHAPE);
+        if (state.getValue(WEST)) shape = Shapes.or(shape, WEST_SHAPE);
+        if (state.getValue(UP)) shape = Shapes.or(shape, UP_SHAPE);
+        if (state.getValue(DOWN)) shape = Shapes.or(shape, DOWN_SHAPE);
 
         return shape;
     }
@@ -105,9 +105,14 @@ public class CableBlock extends Block implements IBE<CableBlockEntity> {
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {return true;}
+    protected boolean propagatesSkylightDown(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        return true;
+    }
+
     @Override
-    protected int getLightBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {return 0;}
+    protected int getLightBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        return 0;
+    }
 
 
     @Override

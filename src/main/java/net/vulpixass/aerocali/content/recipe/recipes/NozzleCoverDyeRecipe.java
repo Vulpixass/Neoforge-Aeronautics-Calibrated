@@ -91,12 +91,12 @@ public class NozzleCoverDyeRecipe extends CustomRecipe {
         int averageG = rgbSum[1] / dyeCount;
         int averageB = rgbSum[2] / dyeCount;
 
-        float averageMax = (float)maxComponentTotal / (float)dyeCount;
-        float finalScale = (float)Math.max(averageR, Math.max(averageG, averageB));
+        float averageMax = (float) maxComponentTotal / (float) dyeCount;
+        float finalScale = (float) Math.max(averageR, Math.max(averageG, averageB));
 
-        int finalR = (int)((float)averageR * averageMax / finalScale);
-        int finalG = (int)((float)averageG * averageMax / finalScale);
-        int finalB = (int)((float)averageB * averageMax / finalScale);
+        int finalR = (int) ((float) averageR * averageMax / finalScale);
+        int finalG = (int) ((float) averageG * averageMax / finalScale);
+        int finalB = (int) ((float) averageB * averageMax / finalScale);
 
         int finalColorInt = (finalR << 16) | (finalG << 8) | finalB;
 

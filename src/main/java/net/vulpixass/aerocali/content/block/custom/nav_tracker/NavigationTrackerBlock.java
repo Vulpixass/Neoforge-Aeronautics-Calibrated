@@ -26,17 +26,12 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.vulpixass.aerocali.content.AerocaliBlockEntities;
 import net.vulpixass.aerocali.content.item.custom.NavigationElementItem;
-import net.vulpixass.aerocali.content.item.data.NavTargetData;
-import net.vulpixass.aerocali.data.AerocaliDataComponents;
-import net.vulpixass.aerocali.util.config.AerocaliAllConfigs;
-import net.vulpixass.aerocali.util.enums.TrackerMode;
 
 public class NavigationTrackerBlock extends DirectionalKineticBlock implements IBE<NavigationTrackerBlockEntity> {
     public static final VoxelShape BASE = Shapes.or(
@@ -81,8 +76,8 @@ public class NavigationTrackerBlock extends DirectionalKineticBlock implements I
             Block.box(2, 9.1, 12, 4, 11.1, 14)
     );
 
-    private static final VoxelShape COG_CORE   = Block.box(6, 2, 6, 10, 6, 10);
-    private static final VoxelShape SHAFT      = Block.box(6, 2, 6, 10, 16, 10);
+    private static final VoxelShape COG_CORE = Block.box(6, 2, 6, 10, 6, 10);
+    private static final VoxelShape SHAFT = Block.box(6, 2, 6, 10, 16, 10);
 
     private static final VoxelShape SHAPE = Shapes.or(BASE, COG_CORE, SHAFT);
 
@@ -97,6 +92,7 @@ public class NavigationTrackerBlock extends DirectionalKineticBlock implements I
     public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) {
         return face == Direction.UP;
     }
+
     @Override
     public Direction.Axis getRotationAxis(BlockState state) {
         return Direction.Axis.Y;

@@ -1,13 +1,13 @@
-modLoader="javafml"
-loaderVersion="[4,)"
-license="MIT"
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
 
 [[mods]]
-modId="aerocali"
-version="1.3.4"
-displayName="Aeronautics Calibrated"
-authors="Vulpixass"
-description='''
+modId = "aerocali"
+version = "1.3.4"
+displayName = "Aeronautics Calibrated"
+authors = "Vulpixass"
+description = '''
 A mod that adds extra features to Create Aeronautics that improve it slightly.
 '''
 logoFile = "aerocali.png"
@@ -16,27 +16,27 @@ logoFile = "aerocali.png"
 config = "aerocali.mixins.json"
 
 [[dependencies.aerocali]]
-modId="neoforge"
-type="required"
-versionRange="[21.1.0,)"
-ordering="NONE"
-side="BOTH"
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
 
 [[dependencies.aerocali]]
-modId="minecraft"
-type="required"
-versionRange="[1.21.1,)"
-ordering="NONE"
-side="BOTH"
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,)"
+ordering = "NONE"
+side = "BOTH"
 
 [[dependencies.aerocali]]
-modId="aeronautics_bundled"
-type="required"
-versionRange="[1.3.0,)"
-side="BOTH"
+modId = "aeronautics_bundled"
+type = "required"
+versionRange = "[1.3.0,)"
+side = "BOTH"
 
 [[dependencies.aerocali]]
-modId="sable"
-type="required"
-versionRange="*"
-side="BOTH"
+modId = "sable"
+type = "required"
+versionRange = "*"
+side = "BOTH"

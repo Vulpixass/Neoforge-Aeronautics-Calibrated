@@ -2,7 +2,6 @@ package net.vulpixass.aerocali.content.model;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.resources.ResourceLocation;
-import net.vulpixass.aerocali.AeronauticsCalibrated;
 
 import static net.vulpixass.aerocali.AeronauticsCalibrated.MOD_ID;
 
@@ -14,6 +13,7 @@ public class PartialModels {
     public static final PartialModel SURVIVAL_STAFF_RING = PartialModel.of(ResourceLocation.tryBuild(MOD_ID, "item/survival_physics_staff/ring"));
     public static final PartialModel SURVIVAL_STAFF_SIGMA = PartialModel.of(ResourceLocation.tryBuild(MOD_ID, "item/survival_physics_staff/sigma"));
 
-    public static void init() {}
+    public static void init() {
+    }
 }
 

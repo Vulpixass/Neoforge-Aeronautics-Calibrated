@@ -20,8 +20,7 @@ public class ClientAccess {
             GeneratorSoundInstance sound = new GeneratorSoundInstance(be);
             Minecraft.getInstance().getSoundManager().play(sound);
             be.generatorSound = sound;
-        }
-        else if (be.generatorSound instanceof GeneratorSoundInstance sound && sound.isStopped()) {
+        } else if (be.generatorSound instanceof GeneratorSoundInstance sound && sound.isStopped()) {
             be.generatorSound = null;
         }
     }

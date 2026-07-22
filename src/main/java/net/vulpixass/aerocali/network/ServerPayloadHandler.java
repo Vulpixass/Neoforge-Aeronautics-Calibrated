@@ -33,6 +33,7 @@ public class ServerPayloadHandler {
             }
         });
     }
+
     public static void handleStaffDamage(DamageStaffPayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer serverPlayer) {

@@ -13,8 +13,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.vulpixass.aerocali.content.block.custom.generator.BaseGeneratorBlock;
 import net.vulpixass.aerocali.content.block.custom.generator.BaseGeneratorBlockEntity;
-import net.vulpixass.aerocali.content.block.custom.generator.regular.GeneratorBlock;
-import net.vulpixass.aerocali.content.block.custom.generator.regular.GeneratorBlockEntity;
 
 public class GeneratorRenderer extends KineticBlockEntityRenderer<BaseGeneratorBlockEntity> {
     public GeneratorRenderer(BlockEntityRendererProvider.Context context) {
@@ -42,12 +40,10 @@ public class GeneratorRenderer extends KineticBlockEntityRenderer<BaseGeneratorB
         if (axis == Direction.Axis.X) {
             shaft.rotateZDegrees(-90);
             shaft.rotateYDegrees(finalAngle);
-        }
-        else if (axis == Direction.Axis.Z) {
+        } else if (axis == Direction.Axis.Z) {
             shaft.rotateXDegrees(90);
             shaft.rotateYDegrees(finalAngle);
-        }
-        else {
+        } else {
             shaft.rotateYDegrees(finalAngle);
         }
 

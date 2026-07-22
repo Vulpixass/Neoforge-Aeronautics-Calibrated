@@ -12,9 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
-import net.vulpixass.aerocali.AeronauticsCalibrated;
 import net.vulpixass.aerocali.client.ClientAccess;
-import net.vulpixass.aerocali.content.block.custom.generator.industrial.IndustrialGeneratorBlockEntity;
 
 import java.util.List;
 
@@ -124,6 +122,7 @@ public class BaseGeneratorBlockEntity extends KineticBlockEntity {
         public GeneratorEnergy(int capacity, int maxReceive, int maxExtract) {
             super(capacity, maxReceive, maxExtract);
         }
+
         public void setEnergy(int amount) {
             this.energy = Math.min(capacity, Math.max(0, amount));
         }

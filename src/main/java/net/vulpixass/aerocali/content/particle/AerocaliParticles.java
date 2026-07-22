@@ -1,7 +1,6 @@
 package net.vulpixass.aerocali.content.particle;
 
 import com.mojang.serialization.MapCodec;
-import foundry.veil.platform.registry.RegistryObject;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -23,6 +22,7 @@ public class AerocaliParticles {
                 public MapCodec<ThrusterParticleOptions> codec() {
                     return ThrusterParticleOptions.codec(this);
                 }
+
                 @Override
                 public StreamCodec<? super RegistryFriendlyByteBuf, ThrusterParticleOptions> streamCodec() {
                     return ThrusterParticleOptions.streamCodec(this);

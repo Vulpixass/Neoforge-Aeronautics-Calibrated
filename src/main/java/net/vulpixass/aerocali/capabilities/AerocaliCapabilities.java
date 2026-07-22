@@ -7,5 +7,5 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 public class AerocaliCapabilities {
     // Define/Register the Capability so the BlockEntities requiring FE connect at the correct places
     public static final BlockCapability<IEnergyStorage, Void> ENERGY = BlockCapability.create(ResourceLocation
-                    .fromNamespaceAndPath("aerocali", "energy"), IEnergyStorage.class, Void.class);
+            .fromNamespaceAndPath("aerocali", "energy"), IEnergyStorage.class, Void.class);
 }

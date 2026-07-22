@@ -32,8 +32,9 @@ public abstract class AerocaliGuiGraphicsMixin {
 
     @Shadow
     public abstract void fill(int var1, int var2, int var3, int var4, int var5);
+
     @WrapMethod(method = "renderItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;IIII)V",
-                allow=2)
+            allow = 2)
 
     // Cut the Staff Inv Item to fit the slot
     private void aerocali$extendStaffScissor(LivingEntity entity, Level level, ItemStack stack,
@@ -41,14 +42,14 @@ public abstract class AerocaliGuiGraphicsMixin {
         boolean isStaff = stack.is(AerocaliItems.SURVIVAL_PHYSICS_STAFF.get());
         if (isStaff) {
             Window window = Minecraft.getInstance().getWindow();
-            float scale = (float)window.getGuiScale();
+            float scale = (float) window.getGuiScale();
             Matrix4fc pose = this.pose.last().pose();
-            Vector3f position = pose.transformPosition(new Vector3f((float)x, (float)y, 0.0F));
-            Vector3f corner = pose.transformPosition(new Vector3f((float)(x + 16), (float)(y + 16), 0.0F));
+            Vector3f position = pose.transformPosition(new Vector3f((float) x, (float) y, 0.0F));
+            Vector3f corner = pose.transformPosition(new Vector3f((float) (x + 16), (float) (y + 16), 0.0F));
             position.mul(scale);
             corner.mul(scale);
-            int slotHeight = (int)(corner.y - position.y);
-            RenderSystem.enableScissor((int)position.x, window.getHeight() - (int)position.y - slotHeight, (int)(corner.x - position.x), slotHeight);
+            int slotHeight = (int) (corner.y - position.y);
+            RenderSystem.enableScissor((int) position.x, window.getHeight() - (int) position.y - slotHeight, (int) (corner.x - position.x), slotHeight);
         }
         original.call(entity, level, stack, x, y, seed, guiOffset);
         if (isStaff) RenderSystem.disableScissor();

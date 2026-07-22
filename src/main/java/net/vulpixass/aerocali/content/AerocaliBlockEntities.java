@@ -11,8 +11,8 @@ import net.vulpixass.aerocali.content.block.custom.generator.creative.CreativeGe
 import net.vulpixass.aerocali.content.block.custom.generator.industrial.IndustrialGeneratorBlockEntity;
 import net.vulpixass.aerocali.content.block.custom.generator.regular.GeneratorBlockEntity;
 import net.vulpixass.aerocali.content.block.custom.mechanical_anvil.MechanicalAnvilBlockEntity;
-import net.vulpixass.aerocali.content.block.custom.thruster.ThrusterBlockEntity;
 import net.vulpixass.aerocali.content.block.custom.nav_tracker.NavigationTrackerBlockEntity;
+import net.vulpixass.aerocali.content.block.custom.thruster.ThrusterBlockEntity;
 
 public class AerocaliBlockEntities {
     // Register all BlockEntities
@@ -47,7 +47,9 @@ public class AerocaliBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MechanicalAnvilBlockEntity>> MECHANICAL_ANVIL =
             BLOCK_ENTITIES.register("mechanical_anvil", () -> {
                 Block[] anvils = new Block[256];
-                for (int i = 0; i < 256; i++) {anvils[i] = AerocaliBlocks.MECHANICAL_ANVILS[i].get();}
+                for (int i = 0; i < 256; i++) {
+                    anvils[i] = AerocaliBlocks.MECHANICAL_ANVILS[i].get();
+                }
                 return BlockEntityType.Builder.of(MechanicalAnvilBlockEntity::new, anvils).build(null);
             });
 }

@@ -61,7 +61,9 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
     private int smeltTicks = 0;
     public boolean ion = getBlockState().getValue(ThrusterBlock.ION_MODE);
 
-    public IEnergyStorage getEnergyStorage() {return energy;}
+    public IEnergyStorage getEnergyStorage() {
+        return energy;
+    }
 
     public ThrusterBlockEntity(BlockPos pos, BlockState state) {
         super(AerocaliBlockEntities.THRUSTER.get(), pos, state);
@@ -166,7 +168,8 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
 
             if (!level.isClientSide) {
                 BlockState state = getBlockState();
-                if (state.getValue(ThrusterBlock.POWERED)) level.setBlock(worldPosition, state.setValue(ThrusterBlock.POWERED, false), 3);
+                if (state.getValue(ThrusterBlock.POWERED))
+                    level.setBlock(worldPosition, state.setValue(ThrusterBlock.POWERED, false), 3);
                 setChanged();
                 sendData();
             }
@@ -248,7 +251,7 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
             else fuelTank.drain(mBperTick, IFluidHandler.FluidAction.EXECUTE);
 
             power = rs / 15f;
-            thrust = (float)(power * getConfigThrust());
+            thrust = (float) (power * getConfigThrust());
 
             // Ion mode = ×2 thrust
             if (ion) thrust *= 2;
@@ -278,7 +281,7 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
             Vec3 localEnd = localStart.add(dir.scale(length));
 
             Vec3 physStart = Sable.HELPER.projectOutOfSubLevel(level, localStart);
-            Vec3 physEnd  = Sable.HELPER.projectOutOfSubLevel(level, localEnd);
+            Vec3 physEnd = Sable.HELPER.projectOutOfSubLevel(level, localEnd);
 
             AABB box = new AABB(physStart, physEnd);
             List<Entity> entities = level.getEntities(null, box);
@@ -328,7 +331,7 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
         Vec3 localNozzle = Vec3.atCenterOf(worldPosition).add(localDir.scale(1.0));
 
         Vec3 worldNozzle = Sable.HELPER.projectOutOfSubLevel(level, localNozzle);
-        Vec3 worldAhead  = Sable.HELPER.projectOutOfSubLevel(level, localNozzle.add(localDir));
+        Vec3 worldAhead = Sable.HELPER.projectOutOfSubLevel(level, localNozzle.add(localDir));
 
         Vec3 worldDir = worldAhead.subtract(worldNozzle);
         if (worldDir.lengthSqr() < 1e-6) worldDir = localDir;
@@ -424,7 +427,8 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
         if (tag.contains("Energy")) energy.setEnergy(tag.getInt("Energy"));
         if (tag.contains("Fuel")) FluidStack.parse(registries, tag.getCompound("Fuel")).ifPresent(fuelTank::setFluid);
 
-        if (tag.contains("NozzleCover")) this.nozzleCoverItem = ItemStack.parse(registries, tag.getCompound("NozzleCover")).orElse(ItemStack.EMPTY);
+        if (tag.contains("NozzleCover"))
+            this.nozzleCoverItem = ItemStack.parse(registries, tag.getCompound("NozzleCover")).orElse(ItemStack.EMPTY);
         else this.nozzleCoverItem = ItemStack.EMPTY;
     }
 
@@ -467,12 +471,14 @@ public class ThrusterBlockEntity extends BasePropellerBlockEntity implements Blo
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
+
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         this.saveAdditional(tag, registries);
         return tag;
     }
+
     @Override
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
         this.loadAdditional(tag, registries);

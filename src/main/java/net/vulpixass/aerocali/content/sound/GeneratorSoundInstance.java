@@ -4,7 +4,6 @@ import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.vulpixass.aerocali.content.block.custom.generator.BaseGeneratorBlockEntity;
-import net.vulpixass.aerocali.content.block.custom.generator.regular.GeneratorBlockEntity;
 
 public class GeneratorSoundInstance extends AbstractTickableSoundInstance {
     private final BaseGeneratorBlockEntity blockEntity;

@@ -2,7 +2,6 @@ package net.vulpixass.aerocali.content.network;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.Level;
 import net.vulpixass.aerocali.content.network.cable.EnergyNetwork;
 
 import java.util.*;
@@ -11,24 +10,34 @@ public class NetworkManager {
     private final Map<UUID, EnergyNetwork> networks = new HashMap<>();
     private final Map<BlockPos, UUID> blockToNetworkMap = new HashMap<>();
 
-    public NetworkManager() {}
+    public NetworkManager() {
+    }
 
-    public EnergyNetwork createNetwork (UUID id, Set<BlockPos> initializeBlocks, int initialPower) {
+    public EnergyNetwork createNetwork(UUID id, Set<BlockPos> initializeBlocks, int initialPower) {
         EnergyNetwork net = new EnergyNetwork(id, initializeBlocks, initialPower);
         networks.put(id, net);
 
-        for (BlockPos pos : initializeBlocks) {blockToNetworkMap.put(pos, id);}
+        for (BlockPos pos : initializeBlocks) {
+            blockToNetworkMap.put(pos, id);
+        }
         return net;
     }
 
     //Get the Network of a Block
-    public EnergyNetwork getNetwork (UUID networkId) {return networks.get(networkId);}
-    //Get the NetworkID from a block
-    public UUID getNetworkUUID (BlockPos block) {return blockToNetworkMap.get(block);}
+    public EnergyNetwork getNetwork(UUID networkId) {
+        return networks.get(networkId);
+    }
 
-    public void deleteNetwork (UUID networkId) {
+    //Get the NetworkID from a block
+    public UUID getNetworkUUID(BlockPos block) {
+        return blockToNetworkMap.get(block);
+    }
+
+    public void deleteNetwork(UUID networkId) {
         EnergyNetwork net = networks.remove(networkId);
-        if (net != null) for (BlockPos pos : net.getBlockList()) {blockToNetworkMap.remove(pos);}
+        if (net != null) for (BlockPos pos : net.getBlockList()) {
+            blockToNetworkMap.remove(pos);
+        }
     }
 
     public void mergeNetworks(Set<UUID> networkIDs) {
@@ -119,5 +128,7 @@ public class NetworkManager {
         }
     }
 
-    public Map<BlockPos, UUID> getBlockToNetworkMap() {return blockToNetworkMap;}
+    public Map<BlockPos, UUID> getBlockToNetworkMap() {
+        return blockToNetworkMap;
+    }
 }

@@ -4,8 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "common.AerocaliPhysicsStaffActionPacketMixin",
-    "common.NavTableBlockEntityMixin",
-    "common.NavTableBlockMixin"
+    "common.NavTableBlockEntityMixin"
   ],
   "client": [
     "client.AerocaliGuiGraphicsMixin",

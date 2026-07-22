@@ -1,20 +1,12 @@
 package net.vulpixass.aerocali.content;
 
-import dev.simulated_team.simulated.client.sections.SimulatedSection;
 import dev.simulated_team.simulated.registrate.SimulatedRegistrate;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import net.vulpixass.aerocali.AeronauticsCalibrated;
 import net.vulpixass.aerocali.content.block.AerocaliBlocks;
 import net.vulpixass.aerocali.content.item.AerocaliItems;
 
-import java.util.Arrays;
 import java.util.function.Supplier;
 
 public class AerocaliTabs {

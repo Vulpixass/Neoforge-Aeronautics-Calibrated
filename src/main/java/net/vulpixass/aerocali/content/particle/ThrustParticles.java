@@ -2,7 +2,6 @@ package net.vulpixass.aerocali.content.particle;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
-import net.minecraft.core.particles.SimpleParticleType;
 import net.vulpixass.aerocali.content.particle.options.ThrusterParticleOptions;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;

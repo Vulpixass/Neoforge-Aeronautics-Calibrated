@@ -17,7 +17,9 @@ import net.vulpixass.aerocali.data.AerocaliDataComponents;
 import java.util.List;
 
 public class TraverseBoardItem extends Item {
-    public TraverseBoardItem(Properties properties) {super(properties);}
+    public TraverseBoardItem(Properties properties) {
+        super(properties);
+    }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {

@@ -9,6 +9,9 @@ public class JOMLConversion {
     public static Vector3d toJOML(Vec3 vec) {
         return new Vector3d(vec.x, vec.y, vec.z);
     }
-    public static Vec3 toMojang(Vector3dc vec) {return new Vec3(vec.x(), vec.y(), vec.z());}
+
+    public static Vec3 toMojang(Vector3dc vec) {
+        return new Vec3(vec.x(), vec.y(), vec.z());
+    }
 
 }

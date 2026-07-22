@@ -14,5 +14,7 @@ public record DamageStaffPayload(int damageAmount) implements CustomPacketPayloa
             DamageStaffPayload::new);
 
     @Override
-    public Type<? extends CustomPacketPayload> type() {return TYPE;}
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
 }

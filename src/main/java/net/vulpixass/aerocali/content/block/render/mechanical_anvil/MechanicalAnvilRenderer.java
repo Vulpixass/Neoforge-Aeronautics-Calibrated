@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
-import net.vulpixass.aerocali.content.block.custom.mechanical_anvil.MechanicalAnvilBlock;
 import net.vulpixass.aerocali.content.block.custom.mechanical_anvil.MechanicalAnvilBlockEntity;
 import net.vulpixass.aerocali.content.model.PartialModels;
 
@@ -43,12 +42,10 @@ public class MechanicalAnvilRenderer extends KineticBlockEntityRenderer<Mechanic
             if (dir.getAxis() == Direction.Axis.X) {
                 shaft.rotateZDegrees(-90);
                 shaft.rotateYDegrees(finalAngle);
-            }
-            else if (dir.getAxis() == Direction.Axis.Z) {
+            } else if (dir.getAxis() == Direction.Axis.Z) {
                 shaft.rotateXDegrees(90);
                 shaft.rotateYDegrees(finalAngle);
-            }
-            else {
+            } else {
                 shaft.rotateYDegrees(finalAngle);
             }
 

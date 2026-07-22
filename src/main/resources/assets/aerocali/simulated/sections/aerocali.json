@@ -1,7 +1,9 @@
 {
   "priority": 2500000,
   "title": {
-    "text": { "translate": "simulated.simulated_section.aerocali" },
+    "text": {
+      "translate": "simulated.simulated_section.aerocali"
+    },
     "background": "#aa3b2b1a",
     "color": "#ffffff",
     "secondary_color": "#cea393"

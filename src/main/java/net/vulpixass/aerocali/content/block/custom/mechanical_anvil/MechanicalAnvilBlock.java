@@ -4,15 +4,12 @@ import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -23,13 +20,16 @@ public class MechanicalAnvilBlock extends KineticBlock implements IBE<Mechanical
         super(properties);
         this.registerDefaultState(this.defaultBlockState());
     }
+
     @Override
     public Direction.Axis getRotationAxis(BlockState blockState) {
         return Direction.Axis.Y;
     }
 
     @Override
-    public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction direction) {return direction.getAxis().isHorizontal();}
+    public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction direction) {
+        return direction.getAxis().isHorizontal();
+    }
 
     @Override
     public boolean useShapeForLightOcclusion(BlockState state) {
@@ -42,7 +42,9 @@ public class MechanicalAnvilBlock extends KineticBlock implements IBE<Mechanical
     }
 
     @Override
-    public BlockEntityType<? extends MechanicalAnvilBlockEntity> getBlockEntityType() {return AerocaliBlockEntities.MECHANICAL_ANVIL.get();}
+    public BlockEntityType<? extends MechanicalAnvilBlockEntity> getBlockEntityType() {
+        return AerocaliBlockEntities.MECHANICAL_ANVIL.get();
+    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

@@ -8,7 +8,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
-import net.vulpixass.aerocali.content.particle.AerocaliParticles;
 import org.joml.Vector3f;
 
 public class ThrusterParticleOptions implements ParticleOptions {
@@ -25,7 +24,9 @@ public class ThrusterParticleOptions implements ParticleOptions {
         this.type = type;
     }
 
-    public Vector3f getColor() {return this.color;}
+    public Vector3f getColor() {
+        return this.color;
+    }
 
     @Override
     public ParticleType<?> getType() {
@@ -37,6 +38,7 @@ public class ThrusterParticleOptions implements ParticleOptions {
                 ExtraCodecs.VECTOR3F.fieldOf("color").forGetter(ThrusterParticleOptions::getColor)
         ).apply(instance, ThrusterParticleOptions::new));
     }
+
     public static StreamCodec<RegistryFriendlyByteBuf, ThrusterParticleOptions> streamCodec(ParticleType<ThrusterParticleOptions> type) {
         return StreamCodec.composite(ByteBufCodecs.VECTOR3F, ThrusterParticleOptions::getColor, ThrusterParticleOptions::new);
     }

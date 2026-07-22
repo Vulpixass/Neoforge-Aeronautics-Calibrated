@@ -55,6 +55,7 @@ public class AerocaliBlocks {
 
     // Sorta Terrible Decision of making 256 Mechanical Anvils with each a custom Mass
     public static final DeferredHolder<Block, MechanicalAnvilBlock>[] MECHANICAL_ANVILS = new DeferredHolder[256];
+
     static {
         for (int i = 0; i < 256; i++) {
             final int mass = i;
@@ -62,6 +63,7 @@ public class AerocaliBlocks {
                     () -> new MechanicalAnvilBlock(Block.Properties.of().strength(2f).requiresCorrectToolForDrops(), mass));
         }
     }
+
     public static final DeferredItem<BlockItem> MECHANICAL_ANVIL_ITEM = ITEMS.register("mechanical_anvil_0",
             () -> new BlockItem(MECHANICAL_ANVILS[0].get(), new Item.Properties()));
 

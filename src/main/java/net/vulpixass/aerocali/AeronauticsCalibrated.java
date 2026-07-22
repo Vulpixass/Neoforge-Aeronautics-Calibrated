@@ -1,9 +1,6 @@
 package net.vulpixass.aerocali;
 
 import com.mojang.logging.LogUtils;
-import dev.ryanhcode.sable.command.SableAssembleCommands;
-import dev.ryanhcode.sable.companion.math.Pose3d;
-import dev.ryanhcode.sable.mixin.block_properties.BlockStateMixin;
 import dev.simulated_team.simulated.content.blocks.nav_table.navigation_target.NavigationTarget;
 import dev.simulated_team.simulated.index.SimDataComponents;
 import dev.simulated_team.simulated.index.SimRegistries;
@@ -11,13 +8,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.ItemInteractionResult;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -28,8 +22,6 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
@@ -53,15 +45,16 @@ import net.vulpixass.aerocali.content.recipe.AerocaliRecipes;
 import net.vulpixass.aerocali.content.sound.AerocaliSounds;
 import net.vulpixass.aerocali.content.tags.AerocaliTags;
 import net.vulpixass.aerocali.data.AerocaliDataComponents;
+import net.vulpixass.aerocali.network.ServerPayloadHandler;
 import net.vulpixass.aerocali.network.packet.DamageStaffPayload;
 import net.vulpixass.aerocali.network.packet.NavUpdatePayload;
-import net.vulpixass.aerocali.network.ServerPayloadHandler;
 import net.vulpixass.aerocali.util.config.AerocaliAllConfigs;
 import org.slf4j.Logger;
 
 import java.util.function.Function;
 
-import static net.vulpixass.aerocali.data.AerocaliDataComponents.*;
+import static net.vulpixass.aerocali.data.AerocaliDataComponents.NAV_TARGET;
+import static net.vulpixass.aerocali.data.AerocaliDataComponents.NAV_TARGET_DATA;
 
 @Mod(AeronauticsCalibrated.MOD_ID)
 public class AeronauticsCalibrated {
@@ -137,19 +130,19 @@ public class AeronauticsCalibrated {
         CauldronInteraction.WATER.map().put(AerocaliItems.NOZZLE_COVER.get(),
                 (state, level, pos, player, hand, stack) -> {
 
-            if (!stack.has(DataComponents.DYED_COLOR)) {
-                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-            }
+                    if (!stack.has(DataComponents.DYED_COLOR)) {
+                        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                    }
 
-            if (!level.isClientSide) {
-                stack.remove(DataComponents.DYED_COLOR);
-                level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    if (!level.isClientSide) {
+                        stack.remove(DataComponents.DYED_COLOR);
+                        level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 1.0F, 1.0F);
 
-                if (!player.isCreative()) LayeredCauldronBlock.lowerFillLevel(state, level, pos);
-            }
+                        if (!player.isCreative()) LayeredCauldronBlock.lowerFillLevel(state, level, pos);
+                    }
 
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
-        });
+                    return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                });
     }
 
     @SubscribeEvent
@@ -174,7 +167,7 @@ public class AeronauticsCalibrated {
         event.registerBlockEntity(AerocaliCapabilities.ENERGY, AerocaliBlockEntities.CREATIVE_GENERATOR.get(),
                 (generator, ctx) -> generator.getEnergyStorage());
 
-    event.registerBlockEntity(AerocaliCapabilities.ENERGY, AerocaliBlockEntities.CABLE.get(),
+        event.registerBlockEntity(AerocaliCapabilities.ENERGY, AerocaliBlockEntities.CABLE.get(),
                 (cable, ctx) -> cable.getEnergyStorage());
 
         // Depict where the wires can connect to power the Thruster
@@ -240,11 +233,11 @@ public class AeronauticsCalibrated {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, AerocaliBlockEntities.TRACKER.get(),
                 (be, side) -> be.getInventory());
     }
+
     @SubscribeEvent
     public static void onModifyDefaultComponents(ModifyDefaultComponentsEvent event) {
         // Give the Navigation Compass a default state
         event.modify(AerocaliItems.NAVIGATION_ELEMENT.get(), (builder) -> builder.set(SimDataComponents.TARGET, new NavTarget()));
-        event.modify(AerocaliItems.NAVIGATION_ELEMENT.get(), builder -> builder.set(TRACKER_OWNED.get(), false));
 
     }
 

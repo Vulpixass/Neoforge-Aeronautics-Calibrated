@@ -19,11 +19,17 @@ import java.util.UUID;
 public class CableBlockEntity extends SmartBlockEntity {
     private final IEnergyStorage networkEnergyProxy = new NetworkEnergyProxy();
 
-    public CableBlockEntity(BlockPos pos, BlockState state) {super(AerocaliBlockEntities.CABLE.get(), pos, state);}
-    public IEnergyStorage getEnergyStorage() {return networkEnergyProxy;}
+    public CableBlockEntity(BlockPos pos, BlockState state) {
+        super(AerocaliBlockEntities.CABLE.get(), pos, state);
+    }
+
+    public IEnergyStorage getEnergyStorage() {
+        return networkEnergyProxy;
+    }
 
     @Override
-    public void addBehaviours(List<BlockEntityBehaviour> list) {}
+    public void addBehaviours(List<BlockEntityBehaviour> list) {
+    }
 
     @Override
     public void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
@@ -95,9 +101,13 @@ public class CableBlockEntity extends SmartBlockEntity {
         }
 
         @Override
-        public boolean canExtract() { return true; }
+        public boolean canExtract() {
+            return true;
+        }
 
         @Override
-        public boolean canReceive() { return true; }
+        public boolean canReceive() {
+            return true;
+        }
     }
 }

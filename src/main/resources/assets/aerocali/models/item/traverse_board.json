@@ -5,7 +5,9 @@
   },
   "overrides": [
     {
-      "predicate": { "aerocali:written": 1.0 },
+      "predicate": {
+        "aerocali:written": 1.0
+      },
       "model": "aerocali:item/traverse_board_written"
     }
   ]

@@ -16,13 +16,31 @@ public class EnergyNetwork {
         this.blockList = blockList;
     }
 
-    public void setPower(int power) {this.power = power;}
-    public void setNetworkID(UUID networkID) {this.networkID = networkID;}
-    public void setBlockList(Set<BlockPos> blockList) {this.blockList = blockList;}
+    public void setPower(int power) {
+        this.power = power;
+    }
 
-    public int getPower() {return power;}
-    public UUID getNetworkID() {return networkID;}
-    public Set<BlockPos> getBlockList() {return blockList;}
+    public void setNetworkID(UUID networkID) {
+        this.networkID = networkID;
+    }
 
-    public void addBlock(BlockPos block) {this.blockList.add(block);}
+    public void setBlockList(Set<BlockPos> blockList) {
+        this.blockList = blockList;
+    }
+
+    public int getPower() {
+        return power;
+    }
+
+    public UUID getNetworkID() {
+        return networkID;
+    }
+
+    public Set<BlockPos> getBlockList() {
+        return blockList;
+    }
+
+    public void addBlock(BlockPos block) {
+        this.blockList.add(block);
+    }
 }

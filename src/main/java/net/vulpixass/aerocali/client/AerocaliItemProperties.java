@@ -16,7 +16,7 @@ public class AerocaliItemProperties {
 
     public static void register() {
         ItemProperties.register(AerocaliItems.NAVIGATION_ELEMENT.get(), Objects.requireNonNull(ResourceLocation.
-                        tryBuild(AeronauticsCalibrated.MOD_ID, "nav_angle")), AerocaliItemProperties::computeAngle);
+                tryBuild(AeronauticsCalibrated.MOD_ID, "nav_angle")), AerocaliItemProperties::computeAngle);
     }
 
     // Compute the Navigation Compass's Needle angle

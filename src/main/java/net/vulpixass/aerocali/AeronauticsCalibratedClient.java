@@ -19,8 +19,6 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.vulpixass.aerocali.client.AerocaliItemProperties;
 import net.vulpixass.aerocali.content.AerocaliBlockEntities;
-import net.vulpixass.aerocali.content.block.AerocaliBlocks;
-import net.vulpixass.aerocali.content.block.custom.thruster.ThrusterBlockEntity;
 import net.vulpixass.aerocali.content.block.render.generator.GeneratorRenderer;
 import net.vulpixass.aerocali.content.block.render.mechanical_anvil.MechanicalAnvilRenderer;
 import net.vulpixass.aerocali.content.block.render.nav_tracker.NavigationTrackerRenderer;
@@ -58,12 +56,14 @@ public class AeronauticsCalibratedClient {
                     (stack, level, entity, seed) -> stack.has(AerocaliDataComponents.NAV_TARGET.get()) ? 1.0F : 0.0F);
         });
     }
+
     @SubscribeEvent
     public static void registerParticleFactories(RegisterParticleProvidersEvent event) {
         // Register custom Thruster Particles
         event.registerSpriteSet(AerocaliParticles.THRUST_PARTICLES.get(), ThrustParticles.Provider::new);
         event.registerSpriteSet(AerocaliParticles.ION_THRUST_PARTICLES.get(), ThrustParticles.Provider::new);
     }
+
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         // I guess just render the BlockEntityRenderers again IDR how this worked XD!

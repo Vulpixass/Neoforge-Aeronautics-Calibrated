@@ -20,6 +20,7 @@ public abstract class BaseGeneratorBlock<T extends BaseGeneratorBlockEntity> ext
         super(properties);
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
     }
+
     @Override
     public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) {
         return face.getAxis() == state.getValue(FACING).getAxis();

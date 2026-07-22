@@ -1,7 +1,6 @@
 package net.vulpixass.aerocali.content.ponder;
 
 import com.simibubi.create.foundation.ponder.CreatePonderPlugin;
-import net.createmod.catnip.registry.RegisteredObjectsHelper;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;

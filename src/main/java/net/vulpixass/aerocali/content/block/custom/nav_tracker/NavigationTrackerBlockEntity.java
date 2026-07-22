@@ -9,7 +9,6 @@ import dev.ryanhcode.sable.companion.SubLevelAccess;
 import dev.ryanhcode.sable.companion.math.BoundingBox3d;
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import dev.simulated_team.simulated.content.blocks.nav_table.NavTableBlockEntity;
-import dev.simulated_team.simulated.index.SimDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -21,20 +20,16 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.items.ItemStackHandler;
-import net.vulpixass.aerocali.content.item.AerocaliItems;
-import net.vulpixass.aerocali.content.item.data.NavTarget;
-import net.vulpixass.aerocali.util.enums.TrackerMode;
-import net.vulpixass.aerocali.util.config.AerocaliAllConfigs;
 import net.vulpixass.aerocali.content.AerocaliBlockEntities;
 import net.vulpixass.aerocali.content.item.custom.NavigationElementItem;
 import net.vulpixass.aerocali.content.item.data.NavTargetData;
 import net.vulpixass.aerocali.data.AerocaliDataComponents;
+import net.vulpixass.aerocali.util.config.AerocaliAllConfigs;
+import net.vulpixass.aerocali.util.enums.TrackerMode;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
 import java.util.List;
-
-import static net.vulpixass.aerocali.AeronauticsCalibrated.AEROCALI_NAV_BRIDGE;
 
 public class NavigationTrackerBlockEntity extends KineticBlockEntity {
 
@@ -67,8 +62,7 @@ public class NavigationTrackerBlockEntity extends KineticBlockEntity {
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         super.addBehaviours(behaviours);
-        modeSelector = new ScrollOptionBehaviour<>(TrackerMode.class,
-                Component.translatable("aerocali.tracker.mode"), this, new TrackerModeSlot());
+        modeSelector = new ScrollOptionBehaviour<>(TrackerMode.class, Component.translatable("aerocali.tracker.mode"), this, new TrackerModeSlot());
         behaviours.add(modeSelector);
     }
 
@@ -169,20 +163,18 @@ public class NavigationTrackerBlockEntity extends KineticBlockEntity {
 
     public void standardMode() {
         ItemStack compass = inventory.getStackInSlot(0);
-        if (compass.isEmpty()) return;
+        if (!compass.isEmpty()) cachedTarget = AerocaliDataComponents.NAV_TARGET_DATA.get(compass);
 
         NavTableBlockEntity navTable = getNavTableBelow();
         if (navTable == null) return;
         ItemStack held = navTable.getHeldItem();
 
-        boolean owned = Boolean.TRUE.equals(held.get(AerocaliDataComponents.TRACKER_OWNED.get()));
-        if (owned) {
-            navTable.setHeldItem(ItemStack.EMPTY);
-            held = ItemStack.EMPTY;
-        }
-
         if (held.isEmpty()) {
             navTable.setHeldItem(inventory.extractItem(0, 1, false));
+        }
+        if (cachedTarget != null) {
+            Vec3 targetPos = new Vec3(cachedTarget.x(), cachedTarget.y(), cachedTarget.z());
+            computeDistanceSignal(targetPos);
         }
     }
 
@@ -247,8 +239,7 @@ public class NavigationTrackerBlockEntity extends KineticBlockEntity {
         for (SubLevelAccess sub : intersecting) {
             if (sub == trackerSub) continue;
 
-            double dist = SableCompanion.INSTANCE.distanceSquaredWithSubLevels(
-                    level, trackerSable, sub.logicalPose().position());
+            double dist = SableCompanion.INSTANCE.distanceSquaredWithSubLevels(level, trackerSable, sub.logicalPose().position());
 
             if (dist < bestDist) {
                 bestDist = dist;
@@ -271,19 +262,28 @@ public class NavigationTrackerBlockEntity extends KineticBlockEntity {
         compound.put("Inventory", inventory.serializeNBT(registries));
         compound.putInt("Mode", modeSelector.get().ordinal());
         compound.putString("TargetID", targetId);
+
+        if (cachedTarget != null) {
+            compound.putInt("CachedX", cachedTarget.x());
+            compound.putInt("CachedY", cachedTarget.y());
+            compound.putInt("CachedZ", cachedTarget.z());
+            compound.putString("Dimension", cachedTarget.dimension());
+        }
     }
 
     @Override
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(compound, registries, clientPacket);
-        if (compound.contains("Inventory"))
-            inventory.deserializeNBT(registries, compound.getCompound("Inventory"));
+        if (compound.contains("Inventory")) inventory.deserializeNBT(registries, compound.getCompound("Inventory"));
 
-        if (compound.contains("TargetID"))
-            targetId = compound.getString("TargetID");
+        if (compound.contains("TargetID")) targetId = compound.getString("TargetID");
 
-        if (compound.contains("Mode"))
-            modeSelector.setValue(TrackerMode.values()[compound.getInt("Mode")].ordinal());
+        if (compound.contains("Mode")) modeSelector.setValue(TrackerMode.values()[compound.getInt("Mode")].ordinal());
+
+        if (compound.contains("CachedX")) {
+            cachedTarget = new NavTargetData(compound.getInt("CachedX"), compound.getInt("CachedY"), compound.getInt("CachedZ"),
+                    compound.getString("Dimension"));
+        }
     }
 
     public void setTargetId(String id) {

@@ -14,5 +14,7 @@ public class NetworkDimensionHandler {
         return managers.computeIfAbsent(level, k -> new NetworkManager());
     }
 
-    public static void unload(Level level) {managers.remove(level);}
+    public static void unload(Level level) {
+        managers.remove(level);
+    }
 }

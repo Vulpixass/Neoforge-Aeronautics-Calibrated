@@ -4,6 +4,7 @@ import dev.simulated_team.simulated.content.physics_staff.PhysicsStaffAction;
 import dev.simulated_team.simulated.content.physics_staff.PhysicsStaffServerHandler;
 import dev.simulated_team.simulated.network.packets.physics_staff.PhysicsStaffActionPacket;
 import dev.simulated_team.simulated.network.packets.physics_staff.PhysicsStaffBeamPacket;
+import foundry.veil.api.network.handler.PacketContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -19,18 +20,23 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import foundry.veil.api.network.handler.PacketContext;
 
 import java.util.UUID;
 
 @Mixin(PhysicsStaffActionPacket.class)
 public abstract class AerocaliPhysicsStaffActionPacketMixin {
 
-    @Shadow @Final protected PhysicsStaffAction action;
+    @Shadow
+    @Final
+    protected PhysicsStaffAction action;
 
-    @Shadow @Final protected Vector3d location;
+    @Shadow
+    @Final
+    protected Vector3d location;
 
-    @Shadow @Final protected UUID subLevel;
+    @Shadow
+    @Final
+    protected UUID subLevel;
 
     @Inject(method = "handle", at = @At("HEAD"), cancellable = true)
     private void aerocali$allowCustomStaff(PacketContext context, CallbackInfo ci) {

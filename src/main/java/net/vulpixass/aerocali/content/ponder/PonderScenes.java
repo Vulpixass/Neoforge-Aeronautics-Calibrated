@@ -2,26 +2,19 @@ package net.vulpixass.aerocali.content.ponder;
 
 import com.simibubi.create.AllItems;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
-import com.tterrag.registrate.util.entry.ItemProviderEntry;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
-import net.createmod.ponder.foundation.element.InputWindowElement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.DyedItemColor;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.minecraft.world.level.block.RedstoneLampBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -30,8 +23,6 @@ import net.vulpixass.aerocali.content.block.custom.cable.CableBlock;
 import net.vulpixass.aerocali.content.block.custom.thruster.ThrusterBlock;
 import net.vulpixass.aerocali.content.block.custom.thruster.ThrusterBlockEntity;
 import net.vulpixass.aerocali.content.item.AerocaliItems;
-
-import java.util.List;
 
 public class PonderScenes {
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> registry) {
@@ -61,6 +52,7 @@ public class PonderScenes {
 
         helper.forComponents(AerocaliBlocks.THRUSTER).addStoryBoard("thruster_additional", PonderScenes::thrusterAdditional, aerocaliGroupId);
     }
+
     public static void thrusterAdditional(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 
@@ -85,6 +77,7 @@ public class PonderScenes {
                 .pointAt(util.vector().blockSurface(util.grid().at(2, 1, 1), Direction.UP)).placeNearTarget();
         scene.idle(35);
     }
+
     public static void nozzleCoverFunctionality(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 
@@ -118,7 +111,7 @@ public class PonderScenes {
         scene.overlay().showControls(thrusterVector, Pointing.DOWN, 10).rightClick().withItem(AerocaliItems.NOZZLE_COVER.toStack());
         scene.idle(15);
         scene.overlay().showText(40).text("...You can add a colored Nozzle Cover to the Thruster to change its Color!")
-               .pointAt(util.vector().blockSurface(util.grid().at(2, 1, 1), Direction.UP)).placeNearTarget();
+                .pointAt(util.vector().blockSurface(util.grid().at(2, 1, 1), Direction.UP)).placeNearTarget();
         scene.idle(30);
 
         for (int t = 0; t < 20; t++) {
@@ -511,7 +504,7 @@ public class PonderScenes {
 
         scene.idle(5);
         scene.overlay().showText(30).text("By pumping a Fuel like Lava into it...").pointAt(util.vector().blockSurface(util.grid().at(2, 3, 3),
-                        Direction.UP)).placeNearTarget();
+                Direction.UP)).placeNearTarget();
 
         scene.idle(5);
         scene.world().setKineticSpeed(util.select().everywhere(), 32f);

@@ -16,7 +16,9 @@ import net.vulpixass.aerocali.content.block.custom.nav_tracker.NavigationTracker
 import net.vulpixass.aerocali.content.model.PartialModels;
 
 public class NavigationTrackerRenderer extends KineticBlockEntityRenderer<NavigationTrackerBlockEntity> {
-    public NavigationTrackerRenderer(BlockEntityRendererProvider.Context context) {super(context);}
+    public NavigationTrackerRenderer(BlockEntityRendererProvider.Context context) {
+        super(context);
+    }
 
     @Override
     protected void renderSafe(NavigationTrackerBlockEntity be, float partialTicks, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {

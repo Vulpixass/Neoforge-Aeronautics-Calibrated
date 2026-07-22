@@ -4,37 +4,197 @@
     "layer0": "aerocali:item/nav/navigation_element_00"
   },
   "overrides": [
-    { "predicate": { "aerocali:nav_angle": 0.0 },  "model": "aerocali:item/nav/navigation_element_16" },
-    { "predicate": { "aerocali:nav_angle": 0.5 },  "model": "aerocali:item/nav/navigation_element_17" },
-    { "predicate": { "aerocali:nav_angle": 1.5 },  "model": "aerocali:item/nav/navigation_element_18" },
-    { "predicate": { "aerocali:nav_angle": 2.5 },  "model": "aerocali:item/nav/navigation_element_19" },
-    { "predicate": { "aerocali:nav_angle": 3.5 },  "model": "aerocali:item/nav/navigation_element_20" },
-    { "predicate": { "aerocali:nav_angle": 4.5 },  "model": "aerocali:item/nav/navigation_element_21" },
-    { "predicate": { "aerocali:nav_angle": 5.5 },  "model": "aerocali:item/nav/navigation_element_22" },
-    { "predicate": { "aerocali:nav_angle": 6.5 },  "model": "aerocali:item/nav/navigation_element_23" },
-    { "predicate": { "aerocali:nav_angle": 7.5 },  "model": "aerocali:item/nav/navigation_element_24" },
-    { "predicate": { "aerocali:nav_angle": 8.5 },  "model": "aerocali:item/nav/navigation_element_25" },
-    { "predicate": { "aerocali:nav_angle": 9.5 },  "model": "aerocali:item/nav/navigation_element_26" },
-    { "predicate": { "aerocali:nav_angle": 10.5 }, "model": "aerocali:item/nav/navigation_element_27" },
-    { "predicate": { "aerocali:nav_angle": 11.5 }, "model": "aerocali:item/nav/navigation_element_28" },
-    { "predicate": { "aerocali:nav_angle": 12.5 }, "model": "aerocali:item/nav/navigation_element_29" },
-    { "predicate": { "aerocali:nav_angle": 13.5 }, "model": "aerocali:item/nav/navigation_element_30" },
-    { "predicate": { "aerocali:nav_angle": 14.5 }, "model": "aerocali:item/nav/navigation_element_31" },
-    { "predicate": { "aerocali:nav_angle": 15.5 }, "model": "aerocali:item/nav/navigation_element_00" },
-    { "predicate": { "aerocali:nav_angle": 16.5 }, "model": "aerocali:item/nav/navigation_element_01" },
-    { "predicate": { "aerocali:nav_angle": 17.5 }, "model": "aerocali:item/nav/navigation_element_02" },
-    { "predicate": { "aerocali:nav_angle": 18.5 }, "model": "aerocali:item/nav/navigation_element_03" },
-    { "predicate": { "aerocali:nav_angle": 19.5 }, "model": "aerocali:item/nav/navigation_element_04" },
-    { "predicate": { "aerocali:nav_angle": 20.5 }, "model": "aerocali:item/nav/navigation_element_05" },
-    { "predicate": { "aerocali:nav_angle": 21.5 }, "model": "aerocali:item/nav/navigation_element_06" },
-    { "predicate": { "aerocali:nav_angle": 22.5 }, "model": "aerocali:item/nav/navigation_element_07" },
-    { "predicate": { "aerocali:nav_angle": 23.5 }, "model": "aerocali:item/nav/navigation_element_08" },
-    { "predicate": { "aerocali:nav_angle": 24.5 }, "model": "aerocali:item/nav/navigation_element_09" },
-    { "predicate": { "aerocali:nav_angle": 25.5 }, "model": "aerocali:item/nav/navigation_element_10" },
-    { "predicate": { "aerocali:nav_angle": 26.5 }, "model": "aerocali:item/nav/navigation_element_11" },
-    { "predicate": { "aerocali:nav_angle": 27.5 }, "model": "aerocali:item/nav/navigation_element_12" },
-    { "predicate": { "aerocali:nav_angle": 28.5 }, "model": "aerocali:item/nav/navigation_element_13" },
-    { "predicate": { "aerocali:nav_angle": 29.5 }, "model": "aerocali:item/nav/navigation_element_14" },
-    { "predicate": { "aerocali:nav_angle": 30.5 }, "model": "aerocali:item/nav/navigation_element_15" }
+    {
+      "predicate": {
+        "aerocali:nav_angle": 0.0
+      },
+      "model": "aerocali:item/nav/navigation_element_16"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 0.5
+      },
+      "model": "aerocali:item/nav/navigation_element_17"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 1.5
+      },
+      "model": "aerocali:item/nav/navigation_element_18"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 2.5
+      },
+      "model": "aerocali:item/nav/navigation_element_19"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 3.5
+      },
+      "model": "aerocali:item/nav/navigation_element_20"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 4.5
+      },
+      "model": "aerocali:item/nav/navigation_element_21"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 5.5
+      },
+      "model": "aerocali:item/nav/navigation_element_22"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 6.5
+      },
+      "model": "aerocali:item/nav/navigation_element_23"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 7.5
+      },
+      "model": "aerocali:item/nav/navigation_element_24"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 8.5
+      },
+      "model": "aerocali:item/nav/navigation_element_25"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 9.5
+      },
+      "model": "aerocali:item/nav/navigation_element_26"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 10.5
+      },
+      "model": "aerocali:item/nav/navigation_element_27"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 11.5
+      },
+      "model": "aerocali:item/nav/navigation_element_28"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 12.5
+      },
+      "model": "aerocali:item/nav/navigation_element_29"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 13.5
+      },
+      "model": "aerocali:item/nav/navigation_element_30"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 14.5
+      },
+      "model": "aerocali:item/nav/navigation_element_31"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 15.5
+      },
+      "model": "aerocali:item/nav/navigation_element_00"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 16.5
+      },
+      "model": "aerocali:item/nav/navigation_element_01"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 17.5
+      },
+      "model": "aerocali:item/nav/navigation_element_02"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 18.5
+      },
+      "model": "aerocali:item/nav/navigation_element_03"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 19.5
+      },
+      "model": "aerocali:item/nav/navigation_element_04"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 20.5
+      },
+      "model": "aerocali:item/nav/navigation_element_05"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 21.5
+      },
+      "model": "aerocali:item/nav/navigation_element_06"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 22.5
+      },
+      "model": "aerocali:item/nav/navigation_element_07"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 23.5
+      },
+      "model": "aerocali:item/nav/navigation_element_08"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 24.5
+      },
+      "model": "aerocali:item/nav/navigation_element_09"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 25.5
+      },
+      "model": "aerocali:item/nav/navigation_element_10"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 26.5
+      },
+      "model": "aerocali:item/nav/navigation_element_11"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 27.5
+      },
+      "model": "aerocali:item/nav/navigation_element_12"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 28.5
+      },
+      "model": "aerocali:item/nav/navigation_element_13"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 29.5
+      },
+      "model": "aerocali:item/nav/navigation_element_14"
+    },
+    {
+      "predicate": {
+        "aerocali:nav_angle": 30.5
+      },
+      "model": "aerocali:item/nav/navigation_element_15"
+    }
   ]
 }

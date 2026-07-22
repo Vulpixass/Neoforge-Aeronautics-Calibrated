@@ -1,6 +1,5 @@
 package net.vulpixass.aerocali.content.item;
 
-import com.simibubi.create.foundation.data.CreateRegistrate;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.neoforge.registries.DeferredItem;
