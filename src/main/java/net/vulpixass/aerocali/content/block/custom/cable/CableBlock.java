@@ -118,6 +118,8 @@ public class CableBlock extends Block implements IBE<CableBlockEntity> {
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         if (level.isClientSide()) return;
+        level.updateNeighborsAt(pos, this);
+        NetworkManager.markDirty(pos);
 
         NetworkManager manager = NetworkDimensionHandler.get(level);
         if (manager == null) return;
@@ -151,7 +153,7 @@ public class CableBlock extends Block implements IBE<CableBlockEntity> {
                 masterNetwork.addBlock(pos);
             }
 
-            manager.mergeNetworks(neighboringNetworkIDs);
+            manager.mergeNetworks(pos, neighboringNetworkIDs);
         }
 
         super.onPlace(state, level, pos, oldState, movedByPiston);
@@ -159,6 +161,9 @@ public class CableBlock extends Block implements IBE<CableBlockEntity> {
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!level.isClientSide) level.updateNeighborsAt(pos, this);
+        NetworkManager.markDirty(pos);
+
         if (!level.isClientSide() && !state.is(newState.getBlock())) {
             NetworkManager manager = NetworkDimensionHandler.get(level);
             if (manager != null) {
@@ -167,11 +172,8 @@ public class CableBlock extends Block implements IBE<CableBlockEntity> {
                     manager.splitNetwork(pos, networkId);
                 }
             }
-
-            super.onRemove(state, level, pos, newState, movedByPiston);
-        } else {
-            super.onRemove(state, level, pos, newState, movedByPiston);
         }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     public static BooleanProperty getPropertyForDirection(Direction direction) {

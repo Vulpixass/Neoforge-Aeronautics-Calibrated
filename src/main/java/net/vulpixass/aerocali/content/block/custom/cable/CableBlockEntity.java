@@ -5,6 +5,7 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.vulpixass.aerocali.content.AerocaliBlockEntities;
@@ -67,6 +68,7 @@ public class CableBlockEntity extends SmartBlockEntity {
             if (!simulate && accepted > 0) {
                 net.setPower(currentPower + accepted);
             }
+
             return accepted;
         }
 

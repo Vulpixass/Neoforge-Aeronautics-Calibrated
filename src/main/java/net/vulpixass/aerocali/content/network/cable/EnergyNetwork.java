@@ -2,6 +2,7 @@ package net.vulpixass.aerocali.content.network.cable;
 
 import net.minecraft.core.BlockPos;
 
+import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
@@ -13,7 +14,7 @@ public class EnergyNetwork {
     public EnergyNetwork(UUID networkID, Set<BlockPos> blockList, int power) {
         this.power = power;
         this.networkID = networkID;
-        this.blockList = blockList;
+        this.blockList = new HashSet<>(blockList);
     }
 
     public void setPower(int power) {

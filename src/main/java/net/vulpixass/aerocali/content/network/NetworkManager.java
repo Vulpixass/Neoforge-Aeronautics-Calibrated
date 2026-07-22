@@ -2,16 +2,28 @@ package net.vulpixass.aerocali.content.network;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
+import net.vulpixass.aerocali.content.block.AerocaliBlocks;
 import net.vulpixass.aerocali.content.network.cable.EnergyNetwork;
 
 import java.util.*;
 
 public class NetworkManager {
+
+    private static final Set<BlockPos> dirtyCables = new HashSet<>();
     private final Map<UUID, EnergyNetwork> networks = new HashMap<>();
     private final Map<BlockPos, UUID> blockToNetworkMap = new HashMap<>();
 
-    public NetworkManager() {
-    }
+    private static final Direction[] MERGE_ORDER = {
+            Direction.UP,
+            Direction.DOWN,
+            Direction.NORTH,
+            Direction.SOUTH,
+            Direction.EAST,
+            Direction.WEST
+    };
+
+    public NetworkManager() {}
 
     public EnergyNetwork createNetwork(UUID id, Set<BlockPos> initializeBlocks, int initialPower) {
         EnergyNetwork net = new EnergyNetwork(id, initializeBlocks, initialPower);
@@ -23,112 +35,173 @@ public class NetworkManager {
         return net;
     }
 
-    //Get the Network of a Block
-    public EnergyNetwork getNetwork(UUID networkId) {
-        return networks.get(networkId);
+    public EnergyNetwork getNetwork(UUID id) {
+        return networks.get(id);
     }
 
-    //Get the NetworkID from a block
-    public UUID getNetworkUUID(BlockPos block) {
-        return blockToNetworkMap.get(block);
+    public UUID getNetworkUUID(BlockPos pos) {
+        return blockToNetworkMap.get(pos);
     }
 
-    public void deleteNetwork(UUID networkId) {
-        EnergyNetwork net = networks.remove(networkId);
-        if (net != null) for (BlockPos pos : net.getBlockList()) {
-            blockToNetworkMap.remove(pos);
+    public void deleteNetwork(UUID id) {
+        EnergyNetwork net = networks.remove(id);
+        if (net != null) {
+            for (BlockPos pos : net.getBlockList()) {
+                blockToNetworkMap.remove(pos);
+            }
         }
     }
 
-    public void mergeNetworks(Set<UUID> networkIDs) {
+    public void mergeNetworks(BlockPos pos, Set<UUID> networkIDs) {
         if (networkIDs == null || networkIDs.size() <= 1) return;
 
-        List<UUID> idList = new ArrayList<>(networkIDs);
+        UUID masterID = findMasterNetwork(pos, networkIDs);
+        EnergyNetwork master = networks.get(masterID);
+        if (master == null) return;
 
-        //Gets the main Network (first added Network)
-        UUID masterID = idList.get(0);
-        EnergyNetwork masterNetwork = getNetwork(masterID);
-        if (masterNetwork == null) return;
+        // Merge all networks into master
+        for (UUID id : networkIDs) {
+            if (id.equals(masterID)) continue;
 
-        //For all connected Networks:
-        for (int i = 1; i < idList.size(); i++) {
-            UUID currentID = idList.get(i);
-            EnergyNetwork currentNetwork = getNetwork(currentID);
+            EnergyNetwork other = networks.get(id);
+            if (other == null) continue;
 
-            if (currentNetwork == null || currentID.equals(masterID)) continue;
+            // Merge power
+            master.setPower(master.getPower() + other.getPower());
 
-            //Set the Networks FE
-            masterNetwork.setPower(masterNetwork.getPower() + currentNetwork.getPower());
-
-            //Add the Networks BLocks to the Master Network
-            for (BlockPos pos : currentNetwork.getBlockList()) {
-                masterNetwork.addBlock(pos);
-                blockToNetworkMap.put(pos, masterID);
+            // Merge blocks
+            for (BlockPos p : other.getBlockList()) {
+                master.addBlock(p);
+                blockToNetworkMap.put(p, masterID);
             }
 
-            //Remove the old Network
-            networks.remove(currentID);
+            // Remove old network
+            networks.remove(id);
         }
     }
 
-    public void addBlockToNetwork(BlockPos pos, UUID networkId) {
-        EnergyNetwork net = getNetwork(networkId);
+    public void addBlockToNetwork(BlockPos pos, UUID id) {
+        EnergyNetwork net = networks.get(id);
         if (net != null) {
             net.addBlock(pos);
-            blockToNetworkMap.put(pos, networkId);
+            blockToNetworkMap.put(pos, id);
         }
     }
 
     public void splitNetwork(BlockPos removedPos, UUID oldNetworkId) {
-        //Get the current unchanged Network (UN)
-        EnergyNetwork oldNetwork = getNetwork(oldNetworkId);
-        if (oldNetwork == null) return;
+        EnergyNetwork old = networks.get(oldNetworkId);
+        if (old == null) return;
 
-        //Remove the broken block from the UN
+        // Remove block
         blockToNetworkMap.remove(removedPos);
-        oldNetwork.getBlockList().remove(removedPos);
+        old.getBlockList().remove(removedPos);
 
-        if (oldNetwork.getBlockList().isEmpty()) {
+        if (old.getBlockList().isEmpty()) {
             deleteNetwork(oldNetworkId);
             return;
         }
 
-        Set<BlockPos> remainingBlocks = new HashSet<>(oldNetwork.getBlockList());
-        int totalPower = oldNetwork.getPower();
+        // Prepare BFS
+        Set<BlockPos> remaining = new HashSet<>(old.getBlockList());
+        int totalPower = old.getPower();
+        int totalBlocks = remaining.size() + 1;
 
-        int totalBlocksCount = remainingBlocks.size() + 1;
+        // Delete old network before creating new ones
+        networks.remove(oldNetworkId);
 
-        deleteNetwork(oldNetworkId);
+        // Breadth First Search fragments
+        while (!remaining.isEmpty()) {
+            BlockPos start = remaining.iterator().next();
 
-        // Keep looping until every single block in the set has been assigned to a fragment (Breadth-First Search)
-        while (!remainingBlocks.isEmpty()) {
-            BlockPos start = remainingBlocks.iterator().next();
-
-            Set<BlockPos> connectedFragment = new HashSet<>();
+            Set<BlockPos> fragment = new HashSet<>();
             Queue<BlockPos> queue = new LinkedList<>();
-
             queue.add(start);
 
             while (!queue.isEmpty()) {
                 BlockPos current = queue.poll();
-                if (connectedFragment.contains(current)) continue;
-
-                connectedFragment.add(current);
-                remainingBlocks.remove(current);
+                if (!fragment.add(current)) continue;
+                remaining.remove(current);
 
                 for (Direction dir : Direction.values()) {
                     BlockPos neighbor = current.relative(dir);
-                    if (remainingBlocks.contains(neighbor)) queue.add(neighbor);
+                    if (remaining.contains(neighbor)) {
+                        queue.add(neighbor);
+                    }
                 }
             }
 
-            //Calculate the new Power (if the Network was split in 2: divide Power by 2 said EXTREMELY simple)
-            int proportionalPower = (int) (((double) connectedFragment.size() / totalBlocksCount) * totalPower);
-            createNetwork(UUID.randomUUID(), connectedFragment, proportionalPower);
+            // Power distribution (clamped)
+            int fragmentPower = (int)(((double)fragment.size() / totalBlocks) * totalPower);
+
+            UUID newID = UUID.randomUUID();
+            EnergyNetwork newNet = new EnergyNetwork(newID, fragment, fragmentPower);
+            networks.put(newID, newNet);
+
+            for (BlockPos p : fragment) {
+                blockToNetworkMap.put(p, newID);
+            }
         }
+    }
+
+    private UUID findMasterNetwork(BlockPos pos, Set<UUID> ids) {
+        for (Direction dir : MERGE_ORDER) {
+            BlockPos neighbor = pos.relative(dir);
+            UUID id = blockToNetworkMap.get(neighbor);
+            if (id != null && ids.contains(id)) {
+                return id;
+            }
+        }
+        // fallback: stable ordering
+        return ids.stream().sorted().findFirst().orElse(null);
     }
 
     public Map<BlockPos, UUID> getBlockToNetworkMap() {
         return blockToNetworkMap;
     }
+
+    public static void markDirty(BlockPos pos) {
+        dirtyCables.add(pos);
+    }
+
+    public void tick(Level level) {
+        if (dirtyCables.isEmpty()) return;
+
+        Set<BlockPos> toProcess = new HashSet<>(dirtyCables);
+        dirtyCables.clear();
+
+        for (BlockPos pos : toProcess) {
+            reconcileCable(level, pos);
+        }
+    }
+
+    private void reconcileCable(Level level, BlockPos pos) {
+        // If cable was removed, split its network
+        if (!level.getBlockState(pos).getBlock().equals(AerocaliBlocks.CABLE.get())) {
+            UUID id = blockToNetworkMap.get(pos);
+            if (id != null) {
+                splitNetwork(pos, id);
+            }
+            return;
+        }
+
+        // Cable was placed → check neighbors
+        Set<UUID> neighbors = new HashSet<>();
+        for (Direction dir : Direction.values()) {
+            BlockPos n = pos.relative(dir);
+            UUID id = blockToNetworkMap.get(n);
+            if (id != null) neighbors.add(id);
+        }
+
+        if (neighbors.isEmpty()) {
+            // Create new network
+            createNetwork(UUID.randomUUID(), Set.of(pos), 0);
+        } else if (neighbors.size() == 1) {
+            // Add to existing network
+            addBlockToNetwork(pos, neighbors.iterator().next());
+        } else {
+            // Merge networks
+            mergeNetworks(pos, neighbors);
+        }
+    }
+
 }
