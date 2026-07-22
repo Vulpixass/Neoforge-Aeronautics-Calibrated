@@ -6,6 +6,8 @@
   "block.aerocali.tracker": "Navigation Tracker",
   "block.aerocali.cable": "Electron Cable",
   "block.aerocali.mechanical_anvil_0": "Mechanical Anvil",
+
+
   "item.aerocali.ion_upgrade": "Ion Thruster Upgrade",
   "item.aerocali.thermal_mechanism": "Thermal Mechanism",
   "item.aerocali.ionized_thermal_mechanism": "Ionized Thermal Mechanism",
@@ -14,16 +16,26 @@
   "item.aerocali.navigation_element": "Navigation Compass",
   "item.aerocali.traverse_board": "Traverse Board",
   "item.aerocali.survival_physics_staff": "Physics Staff",
+
+
   "simulated.simulated_section.aerocali": "Calibrated",
+
+
   "aerocali.tracker.mode": "Tracker Mode",
   "tracker.mode.standard": "Track Compass",
   "tracker.mode.nearest_sublevel": "Nearest Sub-Level",
   "tracker.mode.specific_id": "Nearest Sub-Level with specific Name",
   "tracker.mode.nearest_excluding_id": "Nearest Sub-Level without specific Name",
   "tracker.mode.specific_player": "Track specific Player",
+
+
   "aerocali.ponder.tag.aerocali": "Aeronautics: Calibrated",
+
   "aerocali.ponder.tag.aerocali.description": "All Ponders currently available and done in Aeronautics: Calibrated.",
+
+
   "tooltip.aerocali.traverse_board.usage": "§6Right Click this Item to save your current coordinates to it for later usage",
+
   "tooltip.aerocali.survival_physics_staff.unpressed": "Hold [§7Shift§8] for Summary",
   "tooltip.aerocali.survival_physics_staff.pressed": "Hold [§fShift§8] for Summary",
   "tooltip.aerocali.survival_physics_staff.context_1": "§eTool §6for moving",
@@ -40,6 +52,8 @@
   "tooltip.aerocali.survival_physics_staff.scroll": "Scroll while Dragging",
   "tooltip.aerocali.survival_physics_staff.scroll_desc_1": " Adjusts §ehow far away §6you are",
   "tooltip.aerocali.survival_physics_staff.scroll_desc_2": " §edragging §6the §eTargeted Contraption.",
+
+
   "aerocali.ponder.thruster_functionality.header": "How the Thruster works",
   "aerocali.ponder.generator_functionality.header": "How the Generator works",
   "aerocali.ponder.tracker_functionality.header": "How the Navigation Tracker works",
@@ -48,16 +62,20 @@
   "aerocali.ponder.cable_functionality.header": "How the Electron Cable works",
   "aerocali.ponder.nozzle_cover_functionality.header": "How the Nozzle Cover works",
   "aerocali.ponder.thruster_additional.header": "Some Additional Info for The Thruster",
+
   "aerocali.ponder.thruster_functionality.text_1": "This is the Thruster",
   "aerocali.ponder.thruster_functionality.text_2": "By pumping a Fuel like Lava into it...",
   "aerocali.ponder.thruster_functionality.text_3": "And powering it with redstone...",
   "aerocali.ponder.thruster_functionality.text_4": "It outputs Thrust!",
+
   "aerocali.ponder.thruster_upgrading.text_1": "Normally the Thruster outputs regular thrust with the usage of Fuel.",
   "aerocali.ponder.thruster_upgrading.text_2": "By right clicking on it with an Ionized Thermal Mechanism...",
   "aerocali.ponder.thruster_upgrading.text_3": "The Thruster will become an Ion Thruster whilst giving double the Thrust and using FE instead of Fuel",
+
   "aerocali.ponder.generator_functionality.text_1": "This is the Generator.",
   "aerocali.ponder.generator_functionality.text_2": "When Powered by RPM it will generate FE",
   "aerocali.ponder.generator_functionality.text_3": "When the RPM is faster, the Generator will generate more FE/tick with a cap of 15 FE/tick",
+
   "aerocali.ponder.tracker_functionality.text_1": "This is the Navigation Tracker.",
   "aerocali.ponder.tracker_functionality.text_2": "It requires a shaft above with an RPM speed of at least 30",
   "aerocali.ponder.tracker_functionality.text_3": "And a Navigation Table below to function.",
@@ -67,6 +85,7 @@
   "aerocali.ponder.tracker_functionality.text_7": "Some Modes require a Name Tag to be given to the Tracker to work correctly.",
   "aerocali.ponder.tracker_functionality.text_8": "These Modes are \"Track Nearest Sub-Level with Name\", \"Track Nearest Sub-Level without Name\" and \"Track Player\"",
   "aerocali.ponder.tracker_functionality.text_9": "The Name Tag here serves as a way of identification for the name of a Sub-Level (taken from a Name Plate on a Ship) or a Players Name.",
+
   "aerocali.ponder.anvil_functionality.text_1": "This is the Mechanical Anvil.",
   "aerocali.ponder.anvil_functionality.text_2": "Depending on the RPM inputted...",
   "aerocali.ponder.anvil_functionality.text_3": "The Anvil will change its Mass!",
@@ -75,15 +94,23 @@
   "aerocali.ponder.anvil_functionality.text_6": "32 KPG",
   "aerocali.ponder.anvil_functionality.text_7": "64 KPG",
   "aerocali.ponder.anvil_functionality.text_8": "Up until a Cap of 256 KPG",
+
   "aerocali.ponder.cable_functionality.text_1": "This is an Electron Cable.",
   "aerocali.ponder.cable_functionality.text_2": "It serves as a way to transfer FE from Point A to B",
   "aerocali.ponder.cable_functionality.text_3": "When it does have power...",
   "aerocali.ponder.cable_functionality.text_4": "It turns On!",
   "aerocali.ponder.cable_functionality.text_5": "When other Cables are next to it, it transfers Power",
+
   "aerocali.ponder.nozzle_cover_functionality.text_1": "Whenever the Thrust color from a Thruster becomes inconvenient for you...",
   "aerocali.ponder.nozzle_cover_functionality.text_2": "You can add a colored Nozzle Cover to the Thruster to change its Color!",
+
   "aerocali.ponder.thruster_additional.text_1": "A last QoL feature for the Thruster is that whenever you shift left click on it with a wrench...",
   "aerocali.ponder.thruster_additional.text_2": "...The Thruster won't produce Sound or Particles!",
-  "aerocali.configuration.trackerRange": "Tracker Range",
-  "aerocali.configuration.maxThrust": "Maximum Thrust"
+
+
+  "aerocali.configuration.Tracker Range": "Tracker Range",
+  "aerocali.configuration.Tracker Detection Range": "Tracker Detection Range",
+  "aerocali.configuration.Maximum FE stored": "Maximum FE stored",
+  "aerocali.configuration.Transfer Rate": "Transfer Rate",
+  "aerocali.configuration.Maximum Thrust": "Maximum Thrust"
 }

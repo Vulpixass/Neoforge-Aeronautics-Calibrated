@@ -185,15 +185,15 @@ public class NavigationTrackerBlockEntity extends KineticBlockEntity {
         double dz = trackerPos.z - targetPos.z;
         double distance = Math.sqrt(dx * dx + dz * dz);
 
-        int maxRange = AerocaliAllConfigs.common.trackerRange.get();
+        int detectionRange = AerocaliAllConfigs.common.trackerDetectionRange.get();
 
         int power;
         if (distance <= 2) {
             power = 15;
-        } else if (distance > maxRange) {
+        } else if (distance > detectionRange) {
             power = 0;
         } else {
-            power = (int) (15 - (distance / maxRange * 14));
+            power = (int) (15 - (distance / detectionRange * 14));
             power = Math.max(1, power);
         }
 
