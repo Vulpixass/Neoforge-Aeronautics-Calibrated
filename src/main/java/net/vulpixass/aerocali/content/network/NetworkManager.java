@@ -2,13 +2,19 @@ package net.vulpixass.aerocali.content.network;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.saveddata.SavedData;
 import net.vulpixass.aerocali.content.block.AerocaliBlocks;
 import net.vulpixass.aerocali.content.network.cable.EnergyNetwork;
 
 import java.util.*;
 
-public class NetworkManager {
+public class NetworkManager extends SavedData {
 
     private static final Set<BlockPos> dirtyCables = new HashSet<>();
     private final Map<UUID, EnergyNetwork> networks = new HashMap<>();
@@ -25,6 +31,106 @@ public class NetworkManager {
 
     public NetworkManager() {}
 
+    public static NetworkManager load(CompoundTag tag, HolderLookup.Provider registries) {
+        NetworkManager manager = new NetworkManager();
+        manager.read(tag);
+
+        for (BlockPos pos : manager.blockToNetworkMap.keySet()) markDirty(pos);
+
+        return manager;
+    }
+
+    public static NetworkManager get(ServerLevel level) {
+        return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(NetworkManager::new, NetworkManager::load, null), "aerocali_networks");
+    }
+
+    // Save Networks to Disc
+    @Override
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider provider) {
+
+        // Save networks
+        ListTag networksTag = new ListTag();
+
+        for (var entry : networks.entrySet()) {
+            UUID id = entry.getKey();
+            EnergyNetwork net = entry.getValue();
+
+            CompoundTag netTag = new CompoundTag();
+            netTag.putUUID("id", id);
+            netTag.putInt("power", net.getPower());
+
+            ListTag blocksTag = new ListTag();
+            for (BlockPos pos : net.getBlockList()) {
+                CompoundTag posTag = new CompoundTag();
+                posTag.putInt("x", pos.getX());
+                posTag.putInt("y", pos.getY());
+                posTag.putInt("z", pos.getZ());
+                blocksTag.add(posTag);
+            }
+
+            netTag.put("blocks", blocksTag);
+            networksTag.add(netTag);
+        }
+
+        tag.put("networks", networksTag);
+
+        // Save blockToNetworkMap
+        ListTag mapTag = new ListTag();
+        for (var entry : blockToNetworkMap.entrySet()) {
+            BlockPos pos = entry.getKey();
+            UUID id = entry.getValue();
+
+            CompoundTag posTag = new CompoundTag();
+            posTag.putInt("x", pos.getX());
+            posTag.putInt("y", pos.getY());
+            posTag.putInt("z", pos.getZ());
+            posTag.putUUID("id", id);
+
+            mapTag.add(posTag);
+        }
+
+        tag.put("blockMap", mapTag);
+
+        return tag;
+    }
+
+    // Load Networks from Disk
+    public void read(CompoundTag tag) {
+        networks.clear();
+        blockToNetworkMap.clear();
+
+        ListTag networksTag = tag.getList("networks", Tag.TAG_COMPOUND);
+
+        for (int i = 0; i < networksTag.size(); i++) {
+            CompoundTag netTag = networksTag.getCompound(i);
+
+            UUID id = netTag.getUUID("id");
+            int power = netTag.getInt("power");
+
+            Set<BlockPos> blocks = new HashSet<>();
+            ListTag blocksTag = netTag.getList("blocks", Tag.TAG_COMPOUND);
+
+            for (int j = 0; j < blocksTag.size(); j++) {
+                CompoundTag posTag = blocksTag.getCompound(j);
+                BlockPos pos = new BlockPos(posTag.getInt("x"), posTag.getInt("y"), posTag.getInt("z"));
+                blocks.add(pos);
+            }
+
+            EnergyNetwork net = new EnergyNetwork(id, blocks, power);
+            networks.put(id, net);
+        }
+
+        ListTag mapTag = tag.getList("blockMap", Tag.TAG_COMPOUND);
+
+        for (int i = 0; i < mapTag.size(); i++) {
+            CompoundTag posTag = mapTag.getCompound(i);
+            BlockPos pos = new BlockPos(posTag.getInt("x"), posTag.getInt("y"), posTag.getInt("z"));
+            UUID id = posTag.getUUID("id");
+
+            blockToNetworkMap.put(pos, id);
+        }
+    }
+
     public EnergyNetwork createNetwork(UUID id, Set<BlockPos> initializeBlocks, int initialPower) {
         EnergyNetwork net = new EnergyNetwork(id, initializeBlocks, initialPower);
         networks.put(id, net);
@@ -32,6 +138,8 @@ public class NetworkManager {
         for (BlockPos pos : initializeBlocks) {
             blockToNetworkMap.put(pos, id);
         }
+
+        setDirty();
         return net;
     }
 
@@ -50,6 +158,8 @@ public class NetworkManager {
                 blockToNetworkMap.remove(pos);
             }
         }
+
+        setDirty();
     }
 
     public void mergeNetworks(BlockPos pos, Set<UUID> networkIDs) {
@@ -78,6 +188,41 @@ public class NetworkManager {
             // Remove old network
             networks.remove(id);
         }
+
+        setDirty();
+    }
+
+    public void mergeNetworksForBlockCheck(Set<UUID> networkIDs) {
+        if (networkIDs == null || networkIDs.size() <= 1) return;
+
+        UUID masterID = null;
+        int energy = 0;
+        for (UUID uuid : networkIDs) {
+            if (getNetwork(uuid).getPower() >= energy) {
+                energy = getNetwork(uuid).getPower();
+                masterID = uuid;
+            }
+        }
+        EnergyNetwork master = networks.get(masterID);
+        if (master == null) return;
+
+        for (UUID id : networkIDs) {
+            if (id.equals(masterID)) continue;
+
+            EnergyNetwork other = networks.get(id);
+            if (other == null) continue;
+
+            master.setPower(master.getPower() + other.getPower());
+
+            for (BlockPos p : other.getBlockList()) {
+                master.addBlock(p);
+                blockToNetworkMap.put(p, masterID);
+            }
+
+            networks.remove(id);
+        }
+
+        setDirty();
     }
 
     public void addBlockToNetwork(BlockPos pos, UUID id) {
@@ -86,6 +231,8 @@ public class NetworkManager {
             net.addBlock(pos);
             blockToNetworkMap.put(pos, id);
         }
+
+        setDirty();
     }
 
     public void splitNetwork(BlockPos removedPos, UUID oldNetworkId) {
@@ -101,7 +248,7 @@ public class NetworkManager {
             return;
         }
 
-        // Prepare BFS
+        // Prepare Breadth First Search
         Set<BlockPos> remaining = new HashSet<>(old.getBlockList());
         int totalPower = old.getPower();
         int totalBlocks = remaining.size() + 1;
@@ -141,6 +288,8 @@ public class NetworkManager {
                 blockToNetworkMap.put(p, newID);
             }
         }
+
+        setDirty();
     }
 
     private UUID findMasterNetwork(BlockPos pos, Set<UUID> ids) {
@@ -172,6 +321,8 @@ public class NetworkManager {
         for (BlockPos pos : toProcess) {
             reconcileCable(level, pos);
         }
+
+        setDirty();
     }
 
     private void reconcileCable(Level level, BlockPos pos) {
@@ -184,7 +335,7 @@ public class NetworkManager {
             return;
         }
 
-        // Cable was placed → check neighbors
+        // Cable was placed -> check neighbors
         Set<UUID> neighbors = new HashSet<>();
         for (Direction dir : Direction.values()) {
             BlockPos n = pos.relative(dir);
@@ -202,6 +353,7 @@ public class NetworkManager {
             // Merge networks
             mergeNetworks(pos, neighbors);
         }
-    }
 
+        setDirty();
+    }
 }

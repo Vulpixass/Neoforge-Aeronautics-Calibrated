@@ -7,7 +7,6 @@ import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.vulpixass.aerocali.compat.ExtraFuels;
-import net.vulpixass.aerocali.content.network.NetworkDimensionHandler;
 import net.vulpixass.aerocali.content.network.NetworkManager;
 
 public class AeronauticsCalibratedForgeEvents {
@@ -31,7 +30,7 @@ public class AeronauticsCalibratedForgeEvents {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         if (!event.hasTime()) return;
 
-        NetworkManager manager = NetworkDimensionHandler.get(level);
+        NetworkManager manager = NetworkManager.get(level);
         if (manager != null) {
             manager.tick(level);
         }

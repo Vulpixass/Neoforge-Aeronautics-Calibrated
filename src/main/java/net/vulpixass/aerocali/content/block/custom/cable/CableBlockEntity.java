@@ -3,22 +3,25 @@ package net.vulpixass.aerocali.content.block.custom.cable;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.vulpixass.aerocali.content.AerocaliBlockEntities;
-import net.vulpixass.aerocali.content.network.NetworkDimensionHandler;
 import net.vulpixass.aerocali.content.network.NetworkManager;
 import net.vulpixass.aerocali.content.network.cable.EnergyNetwork;
 import net.vulpixass.aerocali.util.config.AerocaliAllConfigs;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 public class CableBlockEntity extends SmartBlockEntity {
     private final IEnergyStorage networkEnergyProxy = new NetworkEnergyProxy();
+    private int warmup = 2;
 
     public CableBlockEntity(BlockPos pos, BlockState state) {
         super(AerocaliBlockEntities.CABLE.get(), pos, state);
@@ -30,6 +33,37 @@ public class CableBlockEntity extends SmartBlockEntity {
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> list) {
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level == null || level.isClientSide()) return;
+
+        if (warmup > 0) {
+            warmup--;
+            return; // skip early ticks
+        }
+
+        NetworkManager manager = NetworkManager.get((ServerLevel) level);
+        if (manager == null) return;
+
+        UUID myID = manager.getNetworkUUID(worldPosition);
+        if (myID == null) return;
+
+        for (Direction dir : Direction.values()) {
+            BlockPos neighborPos = worldPosition.relative(dir);
+            UUID neighborID = manager.getNetworkUUID(neighborPos);
+
+            if (neighborID != null && !neighborID.equals(myID)) {
+                Set<UUID> ids = new HashSet<>();
+                ids.add(myID);
+                ids.add(neighborID);
+
+                manager.mergeNetworksForBlockCheck(ids);
+                return;
+            }
+        }
     }
 
     @Override
@@ -46,7 +80,7 @@ public class CableBlockEntity extends SmartBlockEntity {
 
         private EnergyNetwork getNetwork() {
             if (level == null || level.isClientSide()) return null;
-            NetworkManager manager = NetworkDimensionHandler.get(level);
+            NetworkManager manager = NetworkManager.get((ServerLevel) level);
             if (manager == null) return null;
             UUID networkId = manager.getNetworkUUID(worldPosition);
             if (networkId == null) return null;

@@ -2,16 +2,15 @@ package net.vulpixass.aerocali.network;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
-import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.vulpixass.aerocali.content.block.custom.cable.CableBlock;
-import net.vulpixass.aerocali.content.network.NetworkDimensionHandler;
 import net.vulpixass.aerocali.content.network.NetworkManager;
 import net.vulpixass.aerocali.content.network.cable.EnergyNetwork;
 import net.vulpixass.aerocali.util.config.AerocaliAllConfigs;
@@ -20,16 +19,11 @@ import java.util.UUID;
 
 @EventBusSubscriber(modid = "aerocali")
 public class NetworkNeoForgeEvents {
-    @SubscribeEvent
-    public static void onLevelUnload(LevelEvent.Unload event) {
-        // Clean up memory when the server stops or a dimension unloads the cable
-        NetworkDimensionHandler.unload((Level) event.getLevel());
-    }
 
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
         for (Level level : event.getServer().getAllLevels()) {
-            NetworkManager manager = NetworkDimensionHandler.get(level);
+            NetworkManager manager = NetworkManager.get((ServerLevel) level);
             if (manager == null) continue;
 
             // Loop through every single tracked cable block pos
