@@ -22,13 +22,16 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
+import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.vulpixass.aerocali.capabilities.AerocaliCapabilities;
+import net.vulpixass.aerocali.compat.ExtraFuels;
 import net.vulpixass.aerocali.content.AerocaliBlockEntities;
 import net.vulpixass.aerocali.content.AerocaliTabs;
 import net.vulpixass.aerocali.content.block.AerocaliBlocks;
@@ -64,10 +67,12 @@ public class AeronauticsCalibrated {
 
     public AeronauticsCalibrated(IEventBus modEventBus, ModContainer modContainer) {
         // Register the methods required for modloading
+        new AeronauticsCalibratedForgeEvents();
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::registerCapabilities);
         modEventBus.addListener(this::onRegister);
         modEventBus.addListener(this::register);
+
         AerocaliDataComponents.DATA_COMPONENTS.register(modEventBus);
 
         ModContainer container = ModLoadingContext.get().getActiveContainer();
@@ -143,11 +148,6 @@ public class AeronauticsCalibrated {
 
                     return ItemInteractionResult.sidedSuccess(level.isClientSide);
                 });
-    }
-
-    @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event) {
-        System.out.println("Aerocali locked and loaded");
     }
 
     @SubscribeEvent

@@ -81,8 +81,6 @@ public class NavigationTrackerBlock extends DirectionalKineticBlock implements I
 
     private static final VoxelShape SHAPE = Shapes.or(BASE, COG_CORE, SHAFT);
 
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-
     public NavigationTrackerBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
@@ -243,10 +241,5 @@ public class NavigationTrackerBlock extends DirectionalKineticBlock implements I
             }
         }
         return super.updateShape(state, direction, neighborState, level, currentPos, neighborPos);
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
     }
 }

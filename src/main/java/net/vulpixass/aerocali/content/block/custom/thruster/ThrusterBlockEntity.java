@@ -34,6 +34,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.vulpixass.aerocali.compat.ExtraFuels;
 import net.vulpixass.aerocali.content.AerocaliBlockEntities;
 import net.vulpixass.aerocali.content.item.AerocaliItems;
 import net.vulpixass.aerocali.content.particle.AerocaliParticles;
@@ -47,7 +48,8 @@ import org.joml.Vector3f;
 import java.util.List;
 
 public class ThrusterBlockEntity extends BasePropellerBlockEntity implements BlockEntityPropeller {
-    private final FluidTank fuelTank = new FluidTank(1000, fluid -> fluid.is(AerocaliTags.Fluids.THRUSTER_FUEL));
+    private final FluidTank fuelTank = new FluidTank(1000, fluid -> fluid.is(AerocaliTags.Fluids.THRUSTER_FUEL)
+            || ExtraFuels.EXTRA_FUELS.contains(fluid.getFluid()));
     private final ThrusterEnergy energy = new ThrusterEnergy(5000, 5000, 5000);
     private ItemStack nozzleCoverItem = ItemStack.EMPTY;
 

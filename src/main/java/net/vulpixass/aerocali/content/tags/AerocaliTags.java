@@ -8,7 +8,6 @@ import net.minecraft.world.level.material.Fluid;
 import static net.vulpixass.aerocali.AeronauticsCalibrated.MOD_ID;
 
 public class AerocaliTags {
-
     public static class Fluids {
         public static final TagKey<Fluid> THRUSTER_FUEL = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath(MOD_ID, "thruster_fuel"));
 

@@ -271,6 +271,10 @@ public class PonderScenes {
                 .pointAt(util.vector().blockSurface(util.grid().at(3, 1, 2), Direction.DOWN)).placeNearTarget();
         scene.idle(45);
 
+        scene.overlay().showText(60).text("Its main Functionality is to measure the distance between itself and the targeted spot")
+                .attachKeyFrame().pointAt(util.vector().blockSurface(util.grid().at(3, 2, 2), Direction.UP)).placeNearTarget();
+        scene.idle(65);
+
         scene.overlay().showText(60).text("When a Navigation Compass is inputted, the Tracker will output a redstone signal depending on how far away it is from the target.")
                 .attachKeyFrame().pointAt(util.vector().blockSurface(util.grid().at(3, 2, 2), Direction.UP)).placeNearTarget();
         scene.idle(50);
@@ -314,10 +318,13 @@ public class PonderScenes {
         scene.overlay().showText(40).text("Some Modes require a Name Tag to be given to the Tracker to work correctly.")
                 .pointAt(util.vector().blockSurface(util.grid().at(3, 1, 3), Direction.UP)).placeNearTarget();
         scene.idle(45);
-        scene.overlay().showText(60).text("These Modes are \"Track Nearest Sub-Level with Name\", \"Track Nearest Sub-Level without Name\" and \"Track Player\"")
+        scene.overlay().showText(60).text("These Modes are §3\"Track Nearest Sub-Level with Name\"§f, §3\"Track Nearest Sub-Level without Name\"§f and §3\"Track Player\"")
                 .pointAt(util.vector().blockSurface(util.grid().at(3, 1, 3), Direction.UP)).placeNearTarget();
         scene.idle(65);
         scene.overlay().showText(70).text("The Name Tag here serves as a way of identification for the name of a Sub-Level (taken from a Name Plate on a Ship) or a Players Name.")
+                .pointAt(util.vector().blockSurface(util.grid().at(3, 1, 3), Direction.UP)).placeNearTarget();
+        scene.idle(75);
+        scene.overlay().showText(70).text("When selecting one of the 4 other Modes the direction of them is outputted by the Navigation Table")
                 .pointAt(util.vector().blockSurface(util.grid().at(3, 1, 3), Direction.UP)).placeNearTarget();
         scene.idle(75);
     }
